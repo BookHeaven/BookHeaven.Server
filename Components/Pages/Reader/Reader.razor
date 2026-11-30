@@ -176,7 +176,7 @@ else {
 	</div>
 	<div class="bg-white dark:bg-neutral-900 relative flex flex-1">
 		<NavigationOverlay />
-		<div id="viewer" class="flex-1 overflow-hidden @(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")">
+		<div id="viewer" class="flex-1 text-black dark:text-white overflow-hidden @(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")">
 			<span class="page-divider inset-y-0 border-neutral-200 dark:border-neutral-600 absolute left-[50%] -translate-x-1/2 border"></span>
 			<div class="chapter current @(string.Join(" ", ReaderService.State?.CurrentChapter?.Stylesheets.Select(s => "stylesheet-" + s) ?? []))">
 				@if (ReaderService.State?.CurrentChapter is not null)
