@@ -59,10 +59,10 @@ public sealed partial class DuckDuckGoImageProvider(ILogger<DuckDuckGoImageProvi
             
             return results.SelectMany(r => r).Distinct().ToList();
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        catch (Exception ex)
         {
             logger.LogError(ex, "DuckDuckGo: Error fetching covers");
-            return new Error("Network error while fetching covers");
+            return new Error(ex.Message);
         }
     }
     
@@ -107,6 +107,11 @@ public sealed partial class DuckDuckGoImageProvider(ILogger<DuckDuckGoImageProvi
                     
                     imageUrls.Add(imageUrl);
                 }
+            }
+            else if(jsonDoc.RootElement.TryGetProperty("response_type", out var responseType) && responseType.GetString() == "botnet_challenge")
+            {
+                logger.LogWarning("DuckDuckGo: Botnet challenge detected.");
+                throw new InvalidOperationException("DuckDuckGo: Botnet challenge detected");
             }
         }
         catch (System.Text.Json.JsonException ex)
