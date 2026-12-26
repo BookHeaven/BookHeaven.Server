@@ -2,6 +2,7 @@
 using BookHeaven.Core.Features.Authors;
 using BookHeaven.Core.Features.Books;
 using BookHeaven.Core.Features.BookSeries;
+using BookHeaven.Core.Features.Tags;
 using BookHeaven.Core.Helpers;
 using BookHeaven.EbookManager.Abstractions;
 using BookHeaven.EbookManager.Enums;
@@ -70,20 +71,31 @@ public sealed class EbookFileLoader(
 			
 		var ebook = await ebookReader.ReadMetadataAsync(path);
 		
-		var getAuthor = await sender.Send(new GetAuthor.Query(new GetAuthor.Filter {Name = ebook.Author}));
-		if (getAuthor.IsFailure)
+		var authorCache = new Dictionary<string, Author>(StringComparer.OrdinalIgnoreCase);
+		var primaryAuthor = await GetOrCreateAuthor(ebook.Author, authorCache);
+		if (primaryAuthor is null)
 		{
-			var createAuthor = await sender.Send(new CreateAuthor.Command(ebook.Author));
-			if (createAuthor.IsFailure)
+			return null;
+		}
+		authorId = primaryAuthor.AuthorId;
+
+		List<BookCredit> credits = [];
+		foreach (var creator in ebook.Creators)
+		{
+			if (string.IsNullOrWhiteSpace(creator.Name)) continue;
+
+			var creditAuthor = await GetOrCreateAuthor(creator.Name, authorCache);
+			if (creditAuthor is null)
 			{
-				logger.LogError("Failed to create author '{Author}': {Description}", ebook.Author, createAuthor.Error.Description);
 				return null;
 			}
-			authorId = createAuthor.Value.AuthorId;
-		}
-		else
-		{
-			authorId = getAuthor.Value.AuthorId;
+
+			credits.Add(new BookCredit
+			{
+				AuthorId = creditAuthor.AuthorId,
+				Author = creditAuthor,
+				Role = creator.Role
+			});
 		}
 			
 		if (!string.IsNullOrWhiteSpace(ebook.Series))
@@ -115,15 +127,20 @@ public sealed class EbookFileLoader(
 			Language = ebook.Language,
 			AuthorId = authorId,
 			SeriesId = seriesId,
+			Volume = ebook.Volume,
 			SeriesIndex = ebook.SeriesIndex,
 			ISBN10 = isbnIdentifiers.FirstOrDefault(x => x.Value.Length == 10)?.Value.Split(":").Last(),
 			ISBN13 = isbnIdentifiers.FirstOrDefault(x => x.Value.Length == 13)?.Value.Split(":").Last(),
 			ASIN = ebook.Identifiers.FirstOrDefault(x => x.Scheme == "ASIN")?.Value.Split(":").Last(),
 			UUID = ebook.Identifiers.FirstOrDefault(x => x.Scheme == "UUID")?.Value.Split(":").Last(),
 			Format = (EbookFormat)ebook.Format,
-			FileHash = fileHash
+			ReadingDirection = (BookHeaven.Core.Enums.ReadingDirection)ebook.ReadingDirection,
+			FileHash = fileHash,
+			Credits = credits
 		};
-		
+
+		await ApplyImportTags(newBook, ebook.Tags);
+
 		var tempCoverPath = await GenerateCoverFile(ebook.Cover);
 		
 		var createBook = await sender.Send(new AddBook.Command(newBook, tempCoverPath, path));
@@ -139,6 +156,67 @@ public sealed class EbookFileLoader(
 		}
 			
 		return createBook.Value;
+	}
+
+	private async Task<Author?> GetOrCreateAuthor(string name, Dictionary<string, Author> cache)
+	{
+		if (string.IsNullOrWhiteSpace(name))
+		{
+			return null;
+		}
+
+		if (cache.TryGetValue(name, out var cachedAuthor))
+		{
+			return cachedAuthor;
+		}
+
+		var getAuthor = await sender.Send(new GetAuthor.Query(new GetAuthor.Filter { Name = name }));
+		Author author;
+		if (getAuthor.IsFailure)
+		{
+			var createAuthor = await sender.Send(new CreateAuthor.Command(name));
+			if (createAuthor.IsFailure)
+			{
+				logger.LogError("Failed to create author '{Author}': {Description}", name, createAuthor.Error.Description);
+				return null;
+			}
+			author = createAuthor.Value;
+		}
+		else
+		{
+			author = getAuthor.Value;
+		}
+
+		cache[name] = author;
+		return author;
+	}
+
+	private async Task ApplyImportTags(Book book, IReadOnlyList<string> tagNames)
+	{
+		if (tagNames.Count == 0) return;
+
+		var allTags = await sender.Send(new GetAllTags.Query());
+		if (allTags.IsFailure)
+		{
+			logger.LogWarning("Failed to load existing tags, importing tags anyway");
+		}
+
+		var tagLookup = allTags.IsSuccess
+			? allTags.Value.ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase)
+			: new Dictionary<string, Tag>(StringComparer.OrdinalIgnoreCase);
+
+		foreach (var tagName in tagNames)
+		{
+			if (string.IsNullOrWhiteSpace(tagName)) continue;
+
+			if (!tagLookup.TryGetValue(tagName, out var tag))
+			{
+				tag = new Tag { Name = tagName };
+				tagLookup.Add(tagName, tag);
+			}
+
+			book.Tags.Add(tag);
+		}
 	}
 
 	private static async Task<string> GenerateCoverFile(byte[]? image)

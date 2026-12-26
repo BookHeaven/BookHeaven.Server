@@ -120,7 +120,9 @@ FileExtensionContentTypeProvider provider = new()
 {
 	Mappings =
 	{
-		[".epub"] = "application/epub+zip"
+		[".epub"] = "application/epub+zip",
+		[".cbz"] = "application/vnd.comicbook+zip",
+		[".cb7"] = "application/x-cb7"
 	}
 };
 

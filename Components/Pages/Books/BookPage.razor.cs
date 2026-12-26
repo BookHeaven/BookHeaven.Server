@@ -47,6 +47,18 @@ public partial class BookPage
 	private Book _book = new();
 	private List<Author> _authors = [];
 	private List<Series> _series = [];
+	private List<CreditEdit> _creditEdits = [];
+
+	public sealed class CreditEdit
+	{
+		public string Name { get; set; } = string.Empty;
+		public string? Role { get; set; }
+	}
+
+	private static readonly string[] CreditRoles =
+	[
+		"Writer", "Penciller", "Inker", "Colorist", "Letterer", "Cover", "Editor", "Translator", "Storyboard", "Script"
+	];
 	
 
 	private string? _newCoverTempPath;
@@ -82,6 +94,10 @@ public partial class BookPage
 
 	private void EnableEditing()
 	{
+		_creditEdits = _book.Credits
+			.Where(c => c.Author is not null)
+			.Select(c => new CreditEdit { Name = c.Author?.Name ?? string.Empty, Role = c.Role })
+			.ToList();
 		IsEditing = true;
 	}
 
@@ -140,6 +156,30 @@ public partial class BookPage
 		{
 			_seriesName = _book.Series.Name;
 		}
+	}
+
+	private List<(string? Role, List<string> Authors)> GroupedCredits()
+	{
+		return _book.Credits
+			.Where(c => c.Author is not null && !string.IsNullOrWhiteSpace(c.Author.Name))
+			.Where(c => !((string.IsNullOrEmpty(c.Role) || c.Role == "Writer") && c.Author!.Name == _book.Author?.Name))
+			.GroupBy(c => c.Role)
+			.Select(g => (g.Key, g.Select(c => c.Author!.Name!).Distinct().ToList()))
+			.ToList();
+	}
+
+	private static string FormatSeriesPosition(decimal? volume, decimal? seriesIndex)
+	{
+		var parts = new List<string>();
+		if (volume is not null)
+		{
+			parts.Add($"Vol. {volume:0.##}");
+		}
+		if (seriesIndex is not null)
+		{
+			parts.Add($"{BookHeaven.Server.Localization.Translations.BOOK} {seriesIndex:0.##}");
+		}
+		return parts.Count > 0 ? $" - {string.Join(" - ", parts)}" : string.Empty;
 	}
 
 	private async Task UploadCoverToTempPath(IBrowserFile? file)
@@ -206,7 +246,29 @@ public partial class BookPage
 			_book.Series = null;
 		}
 
-		
+		var resolvedCredits = new List<BookCredit>();
+		foreach (var creditEdit in _creditEdits)
+		{
+			var name = creditEdit.Name.Trim();
+			if (string.IsNullOrEmpty(name)) continue;
+
+			var author = _authors.FirstOrDefault(a => a.Name?.Equals(name, StringComparison.OrdinalIgnoreCase) == true);
+			if (author is null)
+			{
+				author = new Author { Name = name };
+				_authors.Add(author);
+			}
+
+			var role = creditEdit.Role?.Trim();
+			resolvedCredits.Add(new BookCredit
+			{
+				BookId = _book.BookId,
+				Author = author,
+				Role = string.IsNullOrEmpty(role) ? null : role
+			});
+		}
+		_book.Credits = resolvedCredits;
+
 		var fileHash = await FileHelpers.GetPartialMd5HashAsync(UrlBuilder.EbookFilePath(_book.BookId, _book.Format));
 		if (fileHash is not null)
 		{
@@ -245,7 +307,11 @@ public partial class BookPage
 			Language = _book.Language ?? string.Empty,
 			PublishDate = _book.PublishedDate != null ? string.Concat(_book.PublishedDate.Value.ToString("s"), "Z") : null,
 			Series = _book.Series?.Name,
-			SeriesIndex = _book.SeriesIndex
+			SeriesIndex = _book.SeriesIndex,
+			Creators = _book.Credits
+				.Where(c => c.Author is not null && !string.IsNullOrWhiteSpace(c.Author.Name))
+				.Select(c => new EbookCreator { Name = c.Author!.Name!, Role = c.Role })
+				.ToList()
 		};
 
 		await writer.ReplaceMetadataAsync(UrlBuilder.EbookFilePath(_book.BookId, _book.Format), ebook);

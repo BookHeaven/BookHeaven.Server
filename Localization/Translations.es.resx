@@ -135,6 +135,9 @@
   <data name="PUBLISHED" xml:space="preserve">
     <value>Fecha Publicación</value>
   </data>
+  <data name="CREATORS" xml:space="preserve">
+    <value>Creadores</value>
+  </data>
   <data name="DESCRIPTION" xml:space="preserve">
     <value>Descripción</value>
   </data>

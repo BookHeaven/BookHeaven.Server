@@ -11,7 +11,7 @@
 
 @if(!IsEditing)
 {
-	<div class="fixed top-0 right-0 bottom-0 left-0 -z-10 opacity-10 blur-3xl">
+	<div class="top-0 right-0 bottom-0 left-0 blur-3xl fixed -z-10 opacity-10">
 		<img class="h-full w-full" src="@UrlBuilder.CoverUrl(_book.BookId)" alt="" />
 	</div>
 }
@@ -59,12 +59,31 @@
 			<div id="book-header" class="mb-6 flex flex-col text-balance">
 				<MudText Typo="Typo.h4" Class="inline-block" style="@Transitions.GetTransitionName("title", _book.BookId)">@_book.Title</MudText>
 				<MudText Typo="Typo.h5" Class="mb-2 inline-block" Color="Color.Secondary" style="@Transitions.GetTransitionName("author", _book.BookId)">@_book.Author?.Name</MudText>
-				@if (_book.Series != null)
+				@if (_book.Series != null || _book.ReadingDirection == ReadingDirection.RightToLeft)
 				{
-					<MudText Typo="Typo.h6" Color="Color.Primary" Class="inline-block" style="@Transitions.GetTransitionName("series", _book.BookId)">@_book.Series.Name - @Translations.BOOK @_book.SeriesIndex?.ToString("0.##")</MudText>
+					<div class="mb-1 gap-2 flex items-center">
+						@if (_book.Series != null)
+						{
+							<MudText Typo="Typo.h6" Color="Color.Primary" style="@Transitions.GetTransitionName("series", _book.BookId)">@_book.Series.Name@(FormatSeriesPosition(_book.Volume, _book.SeriesIndex))</MudText>
+						}
+						@if (_book.ReadingDirection == ReadingDirection.RightToLeft)
+						{
+							<MudChip T="string" Class="m-0" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Info">RTL</MudChip>
+						}
+					</div>
 				}
 			</div>
-			<div class="mb-6 flex items-center gap-2">
+			if (GroupedCredits().Any())
+			{
+				<dl class="mb-6 gap-3 grid grid-cols-[150px_1fr] items-center">
+					@foreach (var (role, creditAuthors) in GroupedCredits())
+					{
+						<dt>@(role ?? Translations.AUTHORS)</dt>
+						<dd>@string.Join(", ", creditAuthors)</dd>
+					}
+				</dl>
+			}
+			<div class="mb-6 gap-2 flex items-center">
 				@foreach (var tag in _book.Tags.OrderBy(t => t.Name))
 				{
 					<MudChip T="string" Class="m-0" Size="Size.Small" Tag="tag" Text="@tag.Name" Variant="Variant.Outlined" Color="Color.Primary" OnClose="RemoveTagFromBook" />
@@ -95,12 +114,12 @@
 				<MudPaper 
 					Class="mb-5 flex p-5 md:min-w-[350px] w-full lg:w-fit flex-col gap-5" 
 					Elevation="0">
-					<div class="flex flex-col justify-between gap-2 md:flex-row md:gap-5">
-						<dl class="flex flex-row justify-between md:flex-col">
+					<div class="gap-2 md:flex-row md:gap-5 flex flex-col justify-between">
+						<dl class="md:flex-col flex flex-row justify-between">
 							<dt>@Translations.START_DATE</dt>
 							<dd>@_book.Progress().StartDate?.ToString(_settings.DateFormat)</dd>
 						</dl>
-						<dl class="flex flex-row justify-between md:flex-col">
+						<dl class="md:flex-col flex flex-row justify-between">
 							@switch (_book.ReadingStatus())
 							{
 								case BookStatus.Reading:
@@ -113,13 +132,13 @@
 									break;
 							}
 						</dl>
-						<dl class="flex flex-row justify-between md:flex-col">
+						<dl class="md:flex-col flex flex-row justify-between">
 							<dt>@Translations.READ_TIME</dt>
 							<dd class="whitespace-nowrap">@_book.Progress().ElapsedTimeFormatted()</dd>
 						</dl>
 					</div>
 
-					<div class="flex items-center gap-3">
+					<div class="gap-3 flex items-center">
 						<MudTooltip 
 							Text="Show reading history">
 							<MudIconButton 
@@ -141,7 +160,7 @@
 
 				</MudPaper>
 			}
-			<div class="mb-5 flex gap-5">
+			<div class="mb-5 gap-5 flex">
 				@if (_book.ISBN10 != null)
 				{
 					<dl id="isbn10">
@@ -157,7 +176,7 @@
 					</dl>
 				}
 			</div>
-			<dl class="grid grid-cols-[150px_1fr] items-center gap-3 text-xl">
+			<dl class="gap-3 text-xl grid grid-cols-[150px_1fr] items-center">
 				@if (_book.Publisher != null)
 				{
 					<dt>@Translations.PUBLISHER</dt>
@@ -171,14 +190,14 @@
 				@if (_book.Description != null)
 				{
 					<dt class="col-span-2">@Translations.DESCRIPTION</dt>
-					<dd class="col-span-2 max-w-[800px] leading-8 md:min-w-[450px]">@((MarkupString)_book.Description)</dd>
+					<dd class="leading-8 md:min-w-[450px] col-span-2 max-w-[800px]">@((MarkupString)_book.Description)</dd>
 				}
 			</dl>
 
 		}
 		else
 		{
-			<div class="mb-5 flex gap-3">
+			<div class="mb-5 gap-3 flex">
 				<MudTooltip Text="Search Covers">
 					<MudIconButton Icon="@Icons.Material.Rounded.ImageSearch" Variant="Variant.Filled" Color="Color.Tertiary" OnClick="@ShowFetchCoversDialog"/>
 				</MudTooltip>
@@ -197,8 +216,8 @@
 						</CustomContent>
 					</MudFileUpload>
 				</MudTooltip>
-				<MudTooltip Text="Replace epub file">
-					<MudFileUpload T="IBrowserFile" FilesChanged="UploadEpubToTempPath" SelectedTemplate="file => builder => { }" Accept=".epub" Class="m-0">
+				<MudTooltip Text="Replace ebook file">
+					<MudFileUpload T="IBrowserFile" FilesChanged="UploadEpubToTempPath" SelectedTemplate="file => builder => { }" Accept="@_book.Format.GetExtension()" Class="m-0">
 						<CustomContent Context="fileUpload">
 							<MudIconButton HtmlTag="label"
 								Variant="Variant.Filled"
@@ -238,11 +257,20 @@
 				<MudItem xs="12" md="6">
 					<MudTextField @bind-Value=_authorName Label="@Translations.AUTHOR" list="authors" Clearable="true" Variant="Variant.Filled"></MudTextField>
 				</MudItem>
+				<MudItem xs="12" md="8">
+					<MudTextField @bind-Value=_seriesName Label="@Translations.SERIES" list="series" Clearable="true" Variant="Variant.Filled"></MudTextField>
+				</MudItem>
+				<MudItem xs="12" md="2">
+					<MudNumericField @bind-Value=_book.Volume Culture="CultureInfo.InvariantCulture" Label="Vol." Variant="Variant.Filled"></MudNumericField>
+				</MudItem>
 				<MudItem xs="12" md="2">
 					<MudNumericField @bind-Value=_book.SeriesIndex Culture="CultureInfo.InvariantCulture" Label="@Translations.SERIES_INDEX" Variant="Variant.Filled"></MudNumericField>
 				</MudItem>
-				<MudItem xs="12" md="10">
-					<MudTextField @bind-Value=_seriesName Label="@Translations.SERIES" list="series" Clearable="true" Variant="Variant.Filled"></MudTextField>
+				<MudItem xs="12" md="4">
+					<MudSelect @bind-Value=_book.ReadingDirection Label="Reading Direction" Variant="Variant.Filled">
+						<MudSelectItem Value="ReadingDirection.LeftToRight">Left to right</MudSelectItem>
+						<MudSelectItem Value="ReadingDirection.RightToLeft">Right to left</MudSelectItem>
+					</MudSelect>
 				</MudItem>
 				<MudItem xs="12" md="4">
 					<MudTextField @bind-Value=_book.ISBN10 Label="ISBN-10" Variant="Variant.Filled"></MudTextField>
@@ -264,6 +292,27 @@
 				</MudItem>
 			</MudGrid>
 
+			<MudGrid Spacing="4" Style="min-width:300px;" Class="mt-12 mb-12">
+				<MudItem xs="12">
+					<MudText Typo="Typo.h5" Class="uppercase">Credits</MudText>
+				</MudItem>
+				@foreach (var creditEdit in _creditEdits)
+				{
+					<MudItem xs="12" md="5">
+						<MudTextField @bind-Value=creditEdit.Name Label="@Translations.AUTHOR" list="authors" Clearable="true" Variant="Variant.Filled"></MudTextField>
+					</MudItem>
+					<MudItem xs="12" md="5">
+						<MudTextField @bind-Value=creditEdit.Role Label="Role" list="credit-roles" Clearable="true" Variant="Variant.Filled"></MudTextField>
+					</MudItem>
+					<MudItem xs="12" md="2" Class="flex items-center justify-end">
+						<MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => _creditEdits.Remove(creditEdit))"></MudIconButton>
+					</MudItem>
+				}
+				<MudItem xs="12">
+					<MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" OnClick="@(() => _creditEdits.Add(new CreditEdit()))">Add Credit</MudButton>
+				</MudItem>
+			</MudGrid>
+
 			<datalist id="authors">
 				@foreach (var author in _authors)
 				{
@@ -275,6 +324,13 @@
 				@foreach (var serie in _series)
 				{
 					<option value="@serie.Name">@serie.Name</option>
+				}
+			</datalist>
+
+			<datalist id="credit-roles">
+				@foreach (var role in CreditRoles)
+				{
+					<option value="@role">@role</option>
 				}
 			</datalist>
 		}

@@ -574,6 +574,15 @@
             ],
             "format": "uuid"
           },
+          "volume": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
           "seriesIndex": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
@@ -635,6 +644,9 @@
           "format": {
             "$ref": "#/components/schemas/EbookFormat"
           },
+          "readingDirection": {
+            "$ref": "#/components/schemas/ReadingDirection"
+          },
           "fileHash": {
             "type": "string"
           },
@@ -662,6 +674,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Tag"
+            }
+          },
+          "credits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookCredit"
             }
           },
           "updatedAt": {
@@ -756,6 +774,36 @@
               "type": "string",
               "format": "uuid"
             }
+          }
+        }
+      },
+      "BookCredit": {
+        "type": "object",
+        "properties": {
+          "bookCreditId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bookId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "author": {
+            "$ref": "#/components/schemas/Author"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -922,12 +970,16 @@
       "EbookFormat": {
         "enum": [
           1,
-          2
+          2,
+          3,
+          4
         ],
         "type": "integer",
         "x-enum-varnames": [
           "Epub",
-          "Pdf"
+          "Pdf",
+          "Cbz",
+          "Cb7"
         ]
       },
       "Font": {
@@ -1106,6 +1158,17 @@
             "type": "string"
           }
         }
+      },
+      "ReadingDirection": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "x-enum-varnames": [
+          "LeftToRight",
+          "RightToLeft"
+        ]
       },
       "ReadingHistoryEntry": {
         "type": "object",
