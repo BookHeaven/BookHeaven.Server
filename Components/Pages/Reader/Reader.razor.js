@@ -8,6 +8,18 @@ const fullscreenChangeHandler = () => {
     Reference.DotNet.invokeMethodAsync('OnFullscreenChanged', isFullscreen);
 };
 
+// Checks whether an image is far outside the visible viewport (taking into account
+// any transform applied to the chapter, like the horizontal spread translation).
+const isImageOffscreen = (image) => {
+    const rect = image.getBoundingClientRect();
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    // Preload roughly one viewport around the visible area so the next spreads are ready.
+    const margin = Math.max(viewportWidth, viewportHeight);
+    return rect.right < -margin || rect.left > viewportWidth + margin
+        || rect.bottom < -margin || rect.top > viewportHeight + margin;
+};
+
 const waitForImagesToLoad = async (element = document.querySelector(".viewer")) => {
     const images = Array.from(element.querySelectorAll('img, svg image'));
     if (!images.length) {
@@ -29,7 +41,11 @@ const waitForImagesToLoad = async (element = document.querySelector(".viewer")) 
             return;
         }
 
-        if ('loading' in image && image.loading === 'lazy') {
+        const isLazy = 'loading' in image && image.loading === 'lazy';
+        // Comic chapters contain every page at once: never block waiting for lazy
+        // images that are far offscreen, they load when the reader reaches them.
+        if (isLazy && !image.complete && isImageOffscreen(image)) return;
+        if (isLazy) {
             image.loading = 'eager';
         }
 
