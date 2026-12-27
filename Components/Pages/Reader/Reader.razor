@@ -85,6 +85,22 @@
 					hyphens: none !important;
 				}
 			}
+
+			/* Each comic page occupies exactly one column, so pagination is
+			   deterministic and matches the page count known from the archive. */
+			& .comic-page {
+				width: var(--page-width);
+				height: var(--page-height);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				break-inside: avoid;
+
+				&:not(:last-child) {
+					break-after: column;
+				}
+			}
 		}
 
 		table {
@@ -192,13 +208,19 @@ else {
 		</span>
 		<div class="flex flex-wrap items-center">
 			<span class="pt-2 mx-auto text-nowrap">
-				@ReaderService.State?.ChapterTitle
+				@if (ReaderService.State?.IsComic != true)
+				{
+					@ReaderService.State?.ChapterTitle
+				}
 				( @ReaderService.State?.PageNumber / @(ReaderService.IsCalculatingPages ? "..." : ReaderService.State?.TotalPages) )
 			</span>
 			<div class="mx-auto flex items-center">
 				<MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" OnClick="() => ReaderService.PreviousPage()"/>
-				<MudIconButton Icon="@Icons.Material.Filled.KeyboardDoubleArrowLeft" OnClick="() => ReaderService.PreviousChapter()"/>
-				<MudIconButton Icon="@Icons.Material.Filled.KeyboardDoubleArrowRight" OnClick="() => ReaderService.NextChapter()"/>
+				@if (ReaderService.State?.IsComic != true)
+				{
+					<MudIconButton Icon="@Icons.Material.Filled.KeyboardDoubleArrowLeft" OnClick="() => ReaderService.PreviousChapter()"/>
+					<MudIconButton Icon="@Icons.Material.Filled.KeyboardDoubleArrowRight" OnClick="() => ReaderService.NextChapter()"/>
+				}
 				<MudIconButton Icon="@Icons.Material.Filled.ChevronRight" OnClick="() => ReaderService.NextPage()"/>
 			</div>
 		</div>
