@@ -5,6 +5,7 @@ using BookHeaven.Core.Features.BookSeries;
 using BookHeaven.Core.Features.Tags;
 using BookHeaven.Core.Helpers;
 using BookHeaven.EbookManager.Abstractions;
+using BookHeaven.EbookManager.Entities;
 using BookHeaven.EbookManager.Enums;
 using BookHeaven.Server.Features.Files.Abstractions;
 using Microsoft.AspNetCore.Components.Forms;
@@ -23,14 +24,22 @@ public sealed class EbookFileLoader(
 		Guid? id;
 		try
 		{
-			var tempPath = Path.GetTempFileName() + Path.GetExtension(file.Name);
-			await using (var fileStream = File.Create(tempPath))
+			// The original name is kept because it's the title of books without metadata.
+			var tempDirectory = Directory.CreateTempSubdirectory();
+			try
 			{
-				await file.OpenReadStream(maxAllowedSize: 300 * 1024 * 1024).CopyToAsync(fileStream);
-			}
+				var tempPath = Path.Combine(tempDirectory.FullName, Path.GetFileName(file.Name));
+				await using (var fileStream = File.Create(tempPath))
+				{
+					await file.OpenReadStream(maxAllowedSize: 300 * 1024 * 1024).CopyToAsync(fileStream);
+				}
 
-			id = await LoadFromFilePath(tempPath);
-			File.Delete(tempPath);
+				id = await LoadFromFilePath(tempPath);
+			}
+			finally
+			{
+				tempDirectory.Delete(true);
+			}
 		}
 		catch (Exception e)
 		{
@@ -143,6 +152,12 @@ public sealed class EbookFileLoader(
 
 		var tempCoverPath = await GenerateCoverFile(ebook.Cover);
 		
+		// Done after hashing so importing the original file again is still detected as a duplicate.
+		if (ebook.IsMissingMetadataFile)
+		{
+			await CreateMetadataFile(path, ebook);
+		}
+		
 		var createBook = await sender.Send(new AddBook.Command(newBook, tempCoverPath, path));
 		if (createBook.IsFailure)
 		{
@@ -156,6 +171,20 @@ public sealed class EbookFileLoader(
 		}
 			
 		return createBook.Value;
+	}
+
+	private async Task CreateMetadataFile(string path, Ebook ebook)
+	{
+		var writer = ebookManagerProvider.GetWriter(ebook.Format);
+		if (writer is null) return;
+		try
+		{
+			await writer.ReplaceMetadataAsync(path, ebook);
+		}
+		catch (Exception e)
+		{
+			logger.LogWarning(e, "Failed to add the metadata file to '{Path}', importing it without one", path);
+		}
 	}
 
 	private async Task<Author?> GetOrCreateAuthor(string name, Dictionary<string, Author> cache)
