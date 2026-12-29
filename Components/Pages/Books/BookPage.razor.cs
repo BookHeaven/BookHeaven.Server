@@ -212,11 +212,13 @@ public partial class BookPage
 		{
 			if (_book.Author?.Name != _authorName)
 			{
-				var author = _authors.FirstOrDefault(a => a.Name == _authorName) ??
-				             new Author
-				             {
-					             Name = _authorName
-				             };
+				var author = _authors.FirstOrDefault(a => a.Name == _authorName);
+				if (author is null)
+				{
+					author = new Author { Name = _authorName };
+					// Lets the credits below reuse this instance instead of creating a duplicated author
+					_authors.Add(author);
+				}
 				_book.AuthorId = author.AuthorId;
 				_book.Author = author;
 			}
@@ -290,11 +292,11 @@ public partial class BookPage
 			throw new Exception(updateProgress.Error.Description);
 		}
 
-		await UpdateEpubFileMetadata();
+		await UpdateEbookFileMetadata();
 		await DisableEditing();
 	}
 
-	private async Task UpdateEpubFileMetadata()
+	private async Task UpdateEbookFileMetadata()
 	{
 		var writer = EbookManagerProvider.GetWriter((Format)_book.Format);
 		if (writer is null) return;
@@ -308,6 +310,9 @@ public partial class BookPage
 			PublishDate = _book.PublishedDate != null ? string.Concat(_book.PublishedDate.Value.ToString("s"), "Z") : null,
 			Series = _book.Series?.Name,
 			SeriesIndex = _book.SeriesIndex,
+			Volume = _book.Volume,
+			ReadingDirection = (BookHeaven.EbookManager.Enums.ReadingDirection)_book.ReadingDirection,
+			Tags = [.. _book.Tags.Select(t => t.Name)],
 			Creators = _book.Credits
 				.Where(c => c.Author is not null && !string.IsNullOrWhiteSpace(c.Author.Name))
 				.Select(c => new EbookCreator { Name = c.Author!.Name!, Role = c.Role })
@@ -369,6 +374,16 @@ public partial class BookPage
 			_book.Tags.AddRange(addTags.Value);
 			_tagNames = string.Empty;
 			_addingTags = false;
+			await UpdateComicFileTags();
+		}
+	}
+
+	// Only comics store tags in the file, and they are saved without going through Save().
+	private async Task UpdateComicFileTags()
+	{
+		if ((Format)_book.Format is Format.Cbz or Format.Cb7)
+		{
+			await UpdateEbookFileMetadata();
 		}
 	}
 		
@@ -381,6 +396,7 @@ public partial class BookPage
 			if (removeTag.IsSuccess)
 			{
 				_book.Tags.Remove(tagToRemove);
+				await UpdateComicFileTags();
 			}
 			else
 			{
