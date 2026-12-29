@@ -57,7 +57,7 @@ else {
 	<SelectionControls @ref="_selection" OnCopy="CopySelectionAsync"
 		OnAnnotationLocationNotFound="ShowAnnotationLocationNotFoundAsync" />
 }
-<div class="flex h-dvh w-dvw flex-col 2xl:relative 2xl:px-50 2xl:py-20 @(ReaderService.IsInitialLoadReady ? "" : "opacity-0")">
+<div class="flex h-dvh w-dvw flex-col select-none 2xl:relative 2xl:px-50 2xl:py-20 @(ReaderService.IsInitialLoadReady ? "" : "opacity-0")">
 	<div class="gap-2 2xl:absolute 2xl:inset-x-0 2xl:top-0 2xl:p-5 flex items-center">
 		<GoBackButton/>
 		@if (ReaderService.IsInitialLoadReady)
