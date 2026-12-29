@@ -1,5 +1,7 @@
-﻿@using BookHeaven.Core.Features.Fonts
+﻿@using BookHeaven.Core.Components.Reader.Fonts
 @using BookHeaven.Core.Features.Reader.Abstractions
+<ReaderFontCatalog FamiliesOnly="true">
+<Content Context="fonts">
 <MudDialog>
 	<TitleContent>
 		<h3>Text Settings</h3>
@@ -13,7 +15,7 @@
 				@bind-Value:after="() => ReaderSettingsService.NotifySettingChanged(nameof(ReaderSettingsService.ReaderSettings.SelectedFont))"
 				Variant="Variant.Outlined">
 				<MudSelectItem Value="@(string.Empty)">Default</MudSelectItem>
-				@foreach (var font in _fonts)
+				@foreach (var font in fonts)
 				{
 					<MudSelectItem Value="@font.Family">@font.Family</MudSelectItem>
 				}
@@ -27,21 +29,9 @@
 		</div>
 	</DialogContent>
 </MudDialog>
+</Content>
+</ReaderFontCatalog>
 
 @code {
 	[Inject] private IReaderSettingsService ReaderSettingsService { get; set; } = null!;
-	[Inject] private ISender Sender { get; set; } = null!;
-	
-	[CascadingParameter] private IMudDialogInstance Dialog { get; set; } = null!;
-	
-	readonly List<Font> _fonts = [];
-	
-	protected override async Task OnInitializedAsync()
-	{
-		var getVariants = await Sender.Send(new GetAllFonts.Query());
-		if (getVariants.IsSuccess)
-		{
-			_fonts.AddRange(getVariants.Value.GroupBy(v => v.Family).Select(v => v.First()));
-		}
-	}
 }

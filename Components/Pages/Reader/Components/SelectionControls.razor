@@ -1,0 +1,48 @@
+@using System.Globalization
+@using BookHeaven.Core.Components.Reader.Selection
+
+<ReaderSelection @ref="_selection" StartHandleLabel="@ReaderStrings.Get("SELECTION_START")"
+                 EndHandleLabel="@ReaderStrings.Get("SELECTION_END")" CopyRequested="OnCopy"
+                 AnnotationLocationNotFound="OnAnnotationLocationNotFound">
+    <SelectionTemplate Context="selection">
+        <div id="reader-selection-action" class="fixed z-[1301] flex gap-1 rounded bg-white dark:bg-neutral-900 p-1 shadow-lg"
+             data-anchor-x="@selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture)"
+             style="left: @(selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture))px; top: @(selection.SelectionActionTop.ToString(CultureInfo.InvariantCulture))px; visibility: @(selection.IsSelectionActionPositioned ? "visible" : "hidden")"
+             @onclick:stopPropagation="true">
+            @if (selection.IsEditedHighlightModified)
+            {
+                <MudButton OnClick="selection.ApplyEditedHighlight">@ReaderStrings.Get("APPLY")</MudButton>
+            }
+            else
+            {
+                @if (selection.SelectionActions.Contains(SelectionAction.Highlight))
+                {
+                    <MudButton OnClick="selection.ApplyHighlight">@ReaderStrings.Get("HIGHLIGHT")</MudButton>
+                }
+                @if (selection.SelectionActions.Contains(SelectionAction.RemoveHighlight))
+                {
+                    <MudButton OnClick="selection.RemoveHighlight">@ReaderStrings.Get("REMOVE_HIGHLIGHT")</MudButton>
+                }
+                <MudButton OnClick="selection.EditNote">@ReaderStrings.Get("NOTE")</MudButton>
+                @if (selection.SelectionActions.Contains(SelectionAction.Combine))
+                {
+                    <MudButton OnClick="selection.CombineHighlights">@ReaderStrings.Get("COMBINE")</MudButton>
+                }
+            }
+            <MudButton Class="reader-copy-action" OnClick="selection.CopySelection">@ReaderStrings.Get("COPY")</MudButton>
+        </div>
+    </SelectionTemplate>
+    <NoteTemplate Context="selection">
+        <AnnotationNoteEditor Annotation="selection.NoteAnnotation!" OnSave="selection.SaveNote" OnCancel="selection.CancelNote" />
+    </NoteTemplate>
+</ReaderSelection>
+
+@code {
+    [Parameter] public EventCallback<string> OnCopy { get; set; }
+    [Parameter] public EventCallback OnAnnotationLocationNotFound { get; set; }
+    private ReaderSelection? _selection;
+
+    public Task RestoreHighlightsAsync() => _selection?.RestoreHighlightsAsync() ?? Task.CompletedTask;
+    public Task NavigateToAnnotationAsync(BookAnnotation annotation) =>
+        _selection?.NavigateToAnnotationAsync(annotation) ?? Task.CompletedTask;
+}

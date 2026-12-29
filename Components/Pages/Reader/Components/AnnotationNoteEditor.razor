@@ -1,0 +1,26 @@
+@using BookHeaven.Core.Entities
+@using BookHeaven.Core.Extensions
+
+<div class="fixed inset-0 z-[1302] grid place-items-center bg-black/50" @onclick="CancelAsync">
+    <section class="w-[min(32rem,calc(100vw-2rem))] rounded-lg bg-white dark:bg-neutral-900 p-4" @onclick:stopPropagation="true">
+        <h2>@ReaderStrings.Get("NOTE")</h2>
+        <p>@Annotation.Text</p>
+        <textarea class="w-full min-h-36 p-2" @bind="_draft" autofocus></textarea>
+        <div class="flex justify-end gap-2">
+            <MudButton OnClick="CancelAsync">@Translations.CANCEL</MudButton>
+            <MudButton OnClick="SaveAsync">@Translations.SAVE</MudButton>
+        </div>
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public BookAnnotation Annotation { get; set; } = null!;
+    [Parameter] public EventCallback<BookAnnotation> OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string _draft = string.Empty;
+
+    protected override void OnInitialized() => _draft = Annotation.Note ?? string.Empty;
+    private Task SaveAsync() => OnSave.InvokeAsync(Annotation.WithNote(_draft));
+    private Task CancelAsync() => OnCancel.InvokeAsync();
+}

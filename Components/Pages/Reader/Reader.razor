@@ -1,7 +1,6 @@
-@using System.Globalization
-@using BookHeaven.Core.DOM.Text.Abstractions
+@using BookHeaven.Core.Components.Reader
+@using BookHeaven.Core.Abstractions
 @using BookHeaven.Core.Features.Reader.Abstractions
-@using BookHeaven.Core.Features.Reader.Models
 @using BookHeaven.Server.Components.Pages.Reader.Components
 @using BookHeaven.Server.Components.Pages.Reader.Components.Settings
 @using BookHeaven.Server.Components.Pages.Reader.Components.TableOfContents
@@ -9,156 +8,29 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @attribute [Route($"{Urls.Reader}/{{BookId:guid}}")]
 @layout EmptyLayout
-@implements IReaderViewAdapter
 @implements IAsyncDisposable
-<!--suppress CssUnresolvedCustomProperty -->
 <style>
 	html {
 		font-size: 16px;
 	}
-
 	body {
 		margin: 0 !important;
 		overflow: hidden;
 	}
-
 	@@scope (#viewer) {
 		:scope {
-			container-type: size;
-			--column-count: 1;
-			--chapter-page: @ReaderService.State?.PageNumber;
-			--font-size: @ReaderService.Settings?.FontSize.ToString("0.00", CultureInfo.InvariantCulture);
-			--line-height: @ReaderService.Settings?.LineHeight.ToString("0.00", CultureInfo.InvariantCulture);
-			--letter-spacing: @ReaderService.Settings?.LetterSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--paragraph-spacing: @ReaderService.Settings?.ParagraphSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--text-indent: @ReaderService.Settings?.TextIndent.ToString("0.00", CultureInfo.InvariantCulture);
-			--word-spacing: @ReaderService.Settings?.WordSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--margin-vertical: @ReaderService.Settings?.VerticalMargin.ToString("0.00", CultureInfo.InvariantCulture);
-			--margin-horizontal: @ReaderService.Settings?.HorizontalMargin.ToString("0.00", CultureInfo.InvariantCulture);
-			--page-gap: var(--margin-horizontal);
-			--page-height: 100cqh;
-			--page-width: 100cqw;
-
 			& .page-divider {
 				display: none;
 			}
-
 			@@media (min-width: 800px) and (orientation: landscape) {
-				--column-count: 2;
-				--page-gap: calc(var(--margin-horizontal) * 2);
-				--page-width: calc((100cqw - (var(--page-gap) * 1rem)) / 2);
-
 				& .page-divider {
 					display: block;
 				}
 			}
-
-			margin: calc(var(--margin-vertical) * 1rem) calc(var(--margin-horizontal) * 1rem);
-
-
 			& > .chapter {
-				height: var(--page-height);
-				column-width: var(--page-width);
-				font-size: calc(var(--font-size) * 1px) !important;
-				line-height: @ITextMeasurer.NormalLineHeightMultiplier.ToString("0.00", CultureInfo.InvariantCulture);
-				letter-spacing: calc(var(--letter-spacing) * 1px);
 				column-fill: auto;
-				column-gap: calc(var(--page-gap) * 1rem);
-				padding: 0;
-				orphans: 1;
-				widows: 1;
-
-
-				&.current {
-					transform: translateX(
-						calc(
-							(var(--page-width) + (var(--page-gap) * 1rem))
-							* (var(--chapter-page) - 1)
-							* var(--column-count)
-							* -1
-						)
-					);
-				}
-
-				& p {
-					word-break: auto-phrase !important;
-					hyphens: none !important;
-				}
-			}
-
-			/* Each comic page occupies exactly one column, so pagination is
-			   deterministic and matches the page count known from the archive. */
-			& .comic-page {
-				width: var(--page-width);
-				height: var(--page-height);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				text-align: center;
-				break-inside: avoid;
-
-				&:not(:last-child) {
-					break-after: column;
-				}
 			}
 		}
-
-		table {
-			table-layout: fixed !important;
-		}
-
-		img, svg, figure {
-			box-sizing: border-box;
-			object-fit: contain !important;
-			break-inside: avoid !important;
-			max-width: 100%;
-			max-height: var(--page-height) !important;
-			float: none !important;
-		}
-
-		:scope > .chapter p:not([class]) {
-			margin-block: calc(var(--paragraph-spacing) * 1pt) !important;
-		}
-
-		:scope sup {
-			font-size: 0.6em;
-			line-height: normal;
-			font-weight: bold;
-		}
-
-		@@supports (initial-letter: 2) {
-			:scope .drop-cap {
-				orphans: 2;
-				display: flow-root;
-				&::first-letter {
-					initial-letter: 2;
-					margin-inline-end: 0.3em;
-				}
-
-				& + p {
-					clear: both;
-				}
-			}
-		}
-
-		@if (!string.IsNullOrEmpty(ReaderService.State?.CurrentChapter?.ParagraphClassName))
-		{
-			<text>
-			:scope > .chapter p@("." + ReaderService.State?.CurrentChapter?.ParagraphClassName) {
-				margin-block: calc(var(--paragraph-spacing) * 1pt) !important;
-			}
-			</text>
-		}
-
-		@foreach (var stylesheet in ReaderService.State?.Styles ?? [])
-		{
-			<text>
-			:scope @(".stylesheet-" + stylesheet.Identifier) {
-				@stylesheet.Content
-			}
-			</text>
-		}
-		
 	}
 </style>
 
@@ -177,6 +49,14 @@ else {
 		Chapters="@ReaderService.State?.Ebook?.Content.TableOfContents"
 		CurrentChapterId="@ReaderService.State?.CurrentChapter?.Identifier"/>
 </MudDrawer>
+<MudDrawer @bind-Open="_showAnnotations" Variant="DrawerVariant.Temporary" OverlayAutoClose="true">
+	<AnnotationsPanel OnOpenAnnotation="NavigateToAnnotationAsync" />
+</MudDrawer>
+@if (ReaderService.State?.CurrentChapter is not null)
+{
+	<SelectionControls @ref="_selection" OnCopy="CopySelectionAsync"
+		OnAnnotationLocationNotFound="ShowAnnotationLocationNotFoundAsync" />
+}
 <div class="flex h-dvh w-dvw flex-col 2xl:relative 2xl:px-50 2xl:py-20 @(ReaderService.IsInitialLoadReady ? "" : "opacity-0")">
 	<div class="gap-2 2xl:absolute 2xl:inset-x-0 2xl:top-0 2xl:p-5 flex items-center">
 		<GoBackButton/>
@@ -186,21 +66,20 @@ else {
 			<div class="2xl:gap-2 ms-auto flex items-center">
 				<MudIconButton Icon="@Icons.Material.Filled.TextFields" OnClick="OpenTextSettingsDialog"/>
 				<MudIconButton Icon="@Icons.Material.Filled.Settings" OnClick="OpenPageSettingsDialog"/>
+				<MudIconButton Icon="@Icons.Material.Filled.Bookmark" OnClick="() => _showAnnotations = !_showAnnotations" title="@ReaderStrings.Get("ANNOTATIONS")"/>
 				<MudIconButton Icon="@(_isFullscreen ? Icons.Material.Filled.FullscreenExit : Icons.Material.Filled.Fullscreen)" OnClick="ToggleFullscreen"/>
 			</div>
 		}
 	</div>
-	<div class="bg-white dark:bg-neutral-900 relative flex flex-1">
-		<NavigationOverlay />
-		<div id="viewer" class="flex-1 text-black dark:text-white overflow-hidden @(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")">
-			<span class="page-divider inset-y-0 border-neutral-200 dark:border-neutral-600 absolute left-[50%] -translate-x-1/2 border"></span>
-			<div class="chapter current @(string.Join(" ", ReaderService.State?.CurrentChapter?.Stylesheets.Select(s => "stylesheet-" + s) ?? []))">
-				@if (ReaderService.State?.CurrentChapter is not null)
-				{
-					@((MarkupString)ReaderService.State.CurrentChapter.Content)
-				}
-			</div>
-		</div>
+	<div class="reader-surface bg-white dark:bg-neutral-900 relative flex flex-1">
+		@if (_profileId is Guid profileId)
+		{
+			<ReaderSurface @key="(BookId, profileId)" BookId="BookId" ProfileId="profileId" Id="viewer"
+				Class="@($"viewer flex-1 text-black dark:text-white overflow-hidden {(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")}")"
+				RestoreHighlights="RestoreHighlightsAsync" ViewStateChanged="StateHasChanged">
+				<span class="page-divider inset-y-0 border-neutral-200 dark:border-neutral-600 absolute left-[50%] -translate-x-1/2 border"></span>
+			</ReaderSurface>
+		}
 	</div>
 	<div class="gap-2 px-2 2xl:absolute 2xl:inset-x-0 2xl:bottom-0 2xl:p-5 grid grid-cols-[50px_1fr_50px] items-center">
 		<span>
@@ -234,15 +113,20 @@ else {
 	[Inject] private IReaderSettingsService ReaderSettingsService { get; set; } = null!;
 	[Inject] private IJSRuntime JsRuntime { get; set; } = null!;
 	[Inject] private IDialogService DialogService { get; set; } = null!;
+	[Inject] private IAlertService AlertService { get; set; } = null!;
 
 	[CascadingParameter] private Task<AuthenticationState> AuthenticationStateTask { get; set; } = null!;
 	[Parameter] public Guid BookId { get; set; }
 	
-	private DotNetObjectReference<Reader> _dotNetReference = null!;
+	private DotNetObjectReference<Reader>? _dotNetReference;
 	private IJSObjectReference? _module;
+	private Guid? _profileId;
+	private bool _navigationInitialized;
+	private SelectionControls? _selection;
 	
 	private bool _isFullscreen;
 	private bool _showIndex;
+	private bool _showAnnotations;
 
 	protected override async Task OnInitializedAsync()
 	{
@@ -253,7 +137,7 @@ else {
 
 		var authenticationState = await AuthenticationStateTask;
 		var selectedProfile = authenticationState.User.ToSelectedProfile();
-		await ReaderService.InitializeAsync(BookId, selectedProfile.ProfileId, this);
+		_profileId = selectedProfile.ProfileId;
 	}
 
 	protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -263,8 +147,6 @@ else {
 			try
 			{
 				_module = await JsRuntime.InvokeAsync<IJSObjectReference>("import", "./Components/Pages/Reader/Reader.razor.js");
-				_dotNetReference = DotNetObjectReference.Create(this);
-				await _module.InvokeVoidAsync("Initialize", _dotNetReference);
 			}
 			catch (Exception ex)
 			{
@@ -272,11 +154,18 @@ else {
 			}
 		}
 		
-		if (_module is null) return;
-
-		if (await ReaderService.AdvanceViewAsync())
+		if (_module is not null && !_navigationInitialized && _profileId.HasValue)
 		{
-			StateHasChanged();
+			try
+			{
+				_dotNetReference = DotNetObjectReference.Create(this);
+				await _module.InvokeVoidAsync("Initialize", _dotNetReference);
+				_navigationInitialized = true;
+			}
+			catch (JSException ex)
+			{
+				throw new InvalidOperationException("Failed to initialize reader navigation.", ex);
+			}
 		}
 	}
 
@@ -296,35 +185,6 @@ else {
 		RefreshUi();
 	}
 	
-	async Task<ReaderContext> IReaderViewAdapter.GetReaderContextAsync()
-	{
-		if(_module is null) throw new InvalidOperationException("JS module is not initialized.");
-		try
-		{
-			var info = await _module.InvokeAsync<ReaderContextInfo>("GetReaderContext");
-			return ReaderContext.FromBrowserInfo(info);
-		}
-		catch (JSException ex)
-		{
-			throw new InvalidOperationException("Failed to get reader context from JS.", ex);
-		}
-	}
-
-	async Task IReaderViewAdapter.WaitForAssetsToLoadAsync()
-	{
-		if (_module is null) throw new InvalidOperationException("JS module is not initialized.");
-		try
-		{
-			await _module.InvokeVoidAsync("WaitForAssetsToLoad");
-		}
-		catch (Exception ex)
-		{
-			throw new InvalidOperationException("Failed to wait for assets to load in JS.", ex);
-		}
-	}
-
-	Task IReaderViewAdapter.RestoreHighlightsAsync() => Task.CompletedTask;
-
 	[JSInvokable("OnKeyDown")]
 	public void OnKeyDown(string key)
 	{
@@ -336,6 +196,38 @@ else {
 			case "PageUp" or "ArrowLeft":
 				ReaderService.PreviousPage();
 				break;
+		}
+	}
+
+	[JSInvokable("OnNavigationTap")]
+	public void OnNavigationTap(bool next)
+	{
+		if (next) ReaderService.NextPage();
+		else ReaderService.PreviousPage();
+	}
+
+	private Task RestoreHighlightsAsync() => _selection?.RestoreHighlightsAsync() ?? Task.CompletedTask;
+
+	private async Task NavigateToAnnotationAsync(BookAnnotation annotation)
+	{
+		if (_selection is null) return;
+		_showAnnotations = false;
+		await _selection.NavigateToAnnotationAsync(annotation);
+	}
+
+	private Task ShowAnnotationLocationNotFoundAsync() =>
+		AlertService.ShowToastAsync(ReaderStrings.Get("ANNOTATION_LOCATION_NOT_FOUND"), AlertSeverity.Warning);
+
+	private async Task CopySelectionAsync(string text)
+	{
+		if (_module is null) throw new InvalidOperationException("The reader module is not initialized.");
+		try
+		{
+			await _module.InvokeVoidAsync("CopyText", text);
+		}
+		catch (JSException ex)
+		{
+			throw new InvalidOperationException("Failed to copy the selection.", ex);
 		}
 	}
 
@@ -384,13 +276,11 @@ else {
 
 	public async ValueTask DisposeAsync()
 	{
-		await ReaderService.SaveProgressAsync();
 		ReaderService.OnPageChanged -= RefreshUi;
 		ReaderService.OnChapterChanged -= OnChapterChanged;
 		ReaderService.OnTotalPagesChanged -= RefreshUi;
 		ReaderSettingsService.OnSettingChanged -= OnSettingChanged;
-		ReaderService.Dispose();
-		_dotNetReference.Dispose();
+		_dotNetReference?.Dispose();
 		try
 		{
 			if (_module is not null)

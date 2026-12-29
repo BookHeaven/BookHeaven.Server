@@ -1,9 +1,0 @@
-﻿@using BookHeaven.Core.Features.Reader.Abstractions
-<div class="absolute inset-0 z-1000 grid grid-cols-2">
-	<button @onmousedown="ReaderService.PreviousPage"></button>
-	<button @onmousedown="ReaderService.NextPage"></button>
-</div>
-
-@code {
-	[Inject] private IReaderService ReaderService { get; set; } = null!;
-}
