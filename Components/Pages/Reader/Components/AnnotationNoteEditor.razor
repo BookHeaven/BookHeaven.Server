@@ -1,17 +1,35 @@
 @using BookHeaven.Core.Entities
 @using BookHeaven.Core.Extensions
 
-<div class="fixed inset-0 z-[1302] grid place-items-center bg-black/50" @onclick="CancelAsync">
-    <section class="w-[min(32rem,calc(100vw-2rem))] rounded-lg bg-white dark:bg-neutral-900 p-4" @onclick:stopPropagation="true">
-        <h2>@ReaderStrings.Get("NOTE")</h2>
-        <p>@Annotation.Text</p>
-        <textarea class="w-full min-h-36 p-2" @bind="_draft" autofocus></textarea>
-        <div class="flex justify-end gap-2">
-            <MudButton OnClick="CancelAsync">@Translations.CANCEL</MudButton>
-            <MudButton OnClick="SaveAsync">@Translations.SAVE</MudButton>
-        </div>
-    </section>
-</div>
+<MudOverlay Visible="true"
+            DarkBackground="true"
+            AutoClose="false"
+            ZIndex="1302"
+            Class="d-flex align-center justify-center"
+            OnClick="CancelAsync">
+    <MudContainer MaxWidth="MaxWidth.Small" Class="pa-4">
+        <MudPaper Class="pa-4" Elevation="8" @onclick:stopPropagation="true">
+            <MudStack Spacing="2">
+                <MudText Typo="Typo.h6">@ReaderStrings.Get("NOTE")</MudText>
+                <MudText Typo="Typo.body2">@Annotation.Text</MudText>
+                <MudTextField T="string"
+                              Variant="Variant.Outlined"
+                              Lines="6"
+                              FullWidth="true"
+                              AutoFocus="true"
+                              @bind-Value="_draft" />
+                <MudStack Row="true" Justify="Justify.FlexEnd" Spacing="2">
+                    <MudButton OnClick="CancelAsync" Variant="Variant.Text">
+                        @Translations.CANCEL
+                    </MudButton>
+                    <MudButton OnClick="SaveAsync" Color="Color.Primary" Variant="Variant.Filled">
+                        @Translations.SAVE
+                    </MudButton>
+                </MudStack>
+            </MudStack>
+        </MudPaper>
+    </MudContainer>
+</MudOverlay>
 
 @code {
     [Parameter, EditorRequired] public BookAnnotation Annotation { get; set; } = null!;
