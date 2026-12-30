@@ -2,34 +2,80 @@
 
 <ReaderAnnotations OnOpenAnnotation="OnOpenAnnotation">
     <Content Context="reader">
-        <section class="p-4 overflow-auto">
-            <h2>@ReaderStrings.Get("ANNOTATIONS")</h2>
+        <MudStack Class="pa-4 overflow-auto" Spacing="2">
+            <MudText Typo="Typo.h6">@Translations.ANNOTATIONS</MudText>
             @if (reader.Annotations.Count == 0)
             {
-                <p>@ReaderStrings.Get("NO_ANNOTATIONS")</p>
+                <MudStack Class="px-4 py-8" AlignItems="AlignItems.Center" Spacing="2">
+                    <MudIcon Icon="@Icons.Material.Filled.BookmarkBorder"
+                             Size="Size.Large"
+                             Color="Color.Secondary" />
+                    <MudText Align="Align.Center" Color="Color.Secondary">
+                        @Translations.NO_ANNOTATIONS
+                    </MudText>
+                </MudStack>
             }
             else
             {
                 @foreach (var annotation in reader.Annotations)
                 {
-                    <article @key="annotation.BookAnnotationId" class="my-4 border-b pb-3">
-                        <strong>@annotation.ChapterTitle</strong>
-                        <button class="block text-start underline" @onclick="() => reader.OpenAnnotationAsync(annotation)">@annotation.Text</button>
-                        @if (!string.IsNullOrWhiteSpace(annotation.Note))
-                        {
-                            <p class="whitespace-pre-wrap">@annotation.Note</p>
-                            <MudButton OnClick="() => reader.EditNote(annotation)">@ReaderStrings.Get("EDIT_NOTE")</MudButton>
-                            <MudButton OnClick="() => reader.DeleteNoteAsync(annotation)">@ReaderStrings.Get("DELETE_NOTE")</MudButton>
-                        }
-                        else
-                        {
-                            <MudButton OnClick="() => reader.EditNote(annotation)">@ReaderStrings.Get("ADD_NOTE")</MudButton>
-                        }
-                        <MudButton OnClick="() => reader.DeleteAnnotationAsync(annotation)">@ReaderStrings.Get("DELETE_ANNOTATION")</MudButton>
-                    </article>
+                    <MudPaper @key="annotation.BookAnnotationId" Class="pa-3" Outlined="true" Elevation="0">
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.overline" Color="Color.Secondary">
+                                @annotation.ChapterTitle
+                            </MudText>
+                            <MudButton Variant="Variant.Text"
+                                       Color="Color.Inherit"
+                                       FullWidth="true"
+                                       Class="justify-start text-start"
+                                       StartIcon="@Icons.Material.Filled.FormatQuote"
+                                       OnClick="() => reader.OpenAnnotationAsync(annotation)">
+                                @annotation.Text
+                            </MudButton>
+                            @if (!string.IsNullOrWhiteSpace(annotation.Note))
+                            {
+                                <MudText Typo="Typo.body2" Class="whitespace-pre-wrap">
+                                    @annotation.Note
+                                </MudText>
+                                <MudStack Row="true" Spacing="1">
+                                    <MudButton Size="Size.Small"
+                                               Variant="Variant.Text"
+                                               Color="Color.Primary"
+                                               StartIcon="@Icons.Material.Filled.Edit"
+                                               OnClick="() => reader.EditNote(annotation)">
+                                        @Translations.EDIT_NOTE
+                                    </MudButton>
+                                    <MudButton Size="Size.Small"
+                                               Variant="Variant.Text"
+                                               Color="Color.Error"
+                                               StartIcon="@Icons.Material.Filled.Delete"
+                                               OnClick="() => reader.DeleteNoteAsync(annotation)">
+                                        @Translations.DELETE_NOTE
+                                    </MudButton>
+                                </MudStack>
+                            }
+                            else
+                            {
+                                <MudButton Size="Size.Small"
+                                           Variant="Variant.Text"
+                                           Color="Color.Primary"
+                                           StartIcon="@Icons.Material.Filled.NoteAdd"
+                                           OnClick="() => reader.EditNote(annotation)">
+                                    @Translations.ADD_NOTE
+                                </MudButton>
+                            }
+                            <MudButton Size="Size.Small"
+                                       Variant="Variant.Text"
+                                       Color="Color.Error"
+                                       StartIcon="@Icons.Material.Filled.Delete"
+                                       OnClick="() => reader.DeleteAnnotationAsync(annotation)">
+                                @Translations.DELETE_ANNOTATION
+                            </MudButton>
+                        </MudStack>
+                    </MudPaper>
                 }
             }
-        </section>
+        </MudStack>
     </Content>
     <NoteTemplate Context="reader">
         <AnnotationNoteEditor Annotation="reader.EditingAnnotation!" OnSave="reader.SaveNoteAsync" OnCancel="reader.CancelNote" />
