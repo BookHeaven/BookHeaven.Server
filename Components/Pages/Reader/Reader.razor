@@ -49,7 +49,10 @@ else {
 		Chapters="@ReaderService.State?.Ebook?.Content.TableOfContents"
 		CurrentChapterId="@ReaderService.State?.CurrentChapter?.Identifier"/>
 </MudDrawer>
-<MudDrawer @bind-Open="_showAnnotations" Variant="DrawerVariant.Temporary" OverlayAutoClose="true">
+<MudDrawer @bind-Open="_showAnnotations"
+           Variant="DrawerVariant.Temporary"
+           OverlayAutoClose="true"
+           Width="min(20rem, 86vw)">
 	<AnnotationsPanel OnOpenAnnotation="NavigateToAnnotationAsync" />
 </MudDrawer>
 @if (ReaderService.State?.CurrentChapter is not null)
@@ -66,7 +69,7 @@ else {
 			<div class="2xl:gap-2 ms-auto flex items-center">
 				<MudIconButton Icon="@Icons.Material.Filled.TextFields" OnClick="OpenTextSettingsDialog"/>
 				<MudIconButton Icon="@Icons.Material.Filled.Settings" OnClick="OpenPageSettingsDialog"/>
-				<MudIconButton Icon="@Icons.Material.Filled.Bookmark" OnClick="() => _showAnnotations = !_showAnnotations" title="@ReaderStrings.Get("ANNOTATIONS")"/>
+				<MudIconButton Icon="@Icons.Material.Filled.Bookmark" OnClick="() => _showAnnotations = !_showAnnotations" title="@Translations.ANNOTATIONS"/>
 				<MudIconButton Icon="@(_isFullscreen ? Icons.Material.Filled.FullscreenExit : Icons.Material.Filled.Fullscreen)" OnClick="ToggleFullscreen"/>
 			</div>
 		}
@@ -216,7 +219,7 @@ else {
 	}
 
 	private Task ShowAnnotationLocationNotFoundAsync() =>
-		AlertService.ShowToastAsync(ReaderStrings.Get("ANNOTATION_LOCATION_NOT_FOUND"), AlertSeverity.Warning);
+		AlertService.ShowToastAsync(Translations.ANNOTATION_LOCATION_NOT_FOUND, AlertSeverity.Warning);
 
 	private async Task CopySelectionAsync(string text)
 	{
