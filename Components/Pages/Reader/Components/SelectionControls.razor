@@ -1,55 +1,24 @@
-@using System.Globalization
 @using BookHeaven.Core.Components.Reader.Selection
+@using BookHeaven.Core.Entities
 
-<ReaderSelection @ref="_selection" StartHandleLabel="@ReaderStrings.Get("SELECTION_START")"
-                 EndHandleLabel="@ReaderStrings.Get("SELECTION_END")" CopyRequested="OnCopy"
-                 AnnotationLocationNotFound="OnAnnotationLocationNotFound">
-    <SelectionTemplate Context="selection">
-        <div id="reader-selection-action"
-             class="fixed z-[1301] flex w-max items-center divide-x overflow-hidden rounded-full border text-lg select-none shadow-lg
-                    bg-white text-black border-black divide-black
-                    dark:bg-neutral-800 dark:text-white dark:border-neutral-400 dark:divide-neutral-400 dark:shadow-neutral-950"
-             data-anchor-x="@selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture)"
-             style="left: @(selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture))px; top: @(selection.SelectionActionTop.ToString(CultureInfo.InvariantCulture))px; visibility: @(selection.IsSelectionActionPositioned ? "visible" : "hidden")"
-             @onclick:stopPropagation="true">
-            @if (selection.IsEditedHighlightModified)
-            {
-                <button class="@SelectionActionButtonClass" @onclick="selection.ApplyEditedHighlight">@ReaderStrings.Get("APPLY")</button>
-            }
-            else
-            {
-                @if (selection.SelectionActions.Contains(SelectionAction.Highlight))
-                {
-                    <button class="@SelectionActionButtonClass" @onclick="selection.ApplyHighlight">@ReaderStrings.Get("HIGHLIGHT")</button>
-                }
-                @if (selection.SelectionActions.Contains(SelectionAction.RemoveHighlight))
-                {
-                    <button class="@SelectionActionButtonClass" @onclick="selection.RemoveHighlight">@ReaderStrings.Get("REMOVE_HIGHLIGHT")</button>
-                }
-                <button class="@SelectionActionButtonClass" @onclick="selection.EditNote">@ReaderStrings.Get("NOTE")</button>
-                @if (selection.SelectionActions.Contains(SelectionAction.Combine))
-                {
-                    <button class="@SelectionActionButtonClass" @onclick="selection.CombineHighlights">@ReaderStrings.Get("COMBINE")</button>
-                }
-            }
-            <button class="@SelectionActionButtonClass reader-copy-action" @onclick="selection.CopySelection">@ReaderStrings.Get("COPY")</button>
-        </div>
-    </SelectionTemplate>
-    <NoteTemplate Context="selection">
-        <AnnotationNoteEditor Annotation="selection.NoteAnnotation!" OnSave="selection.SaveNote" OnCancel="selection.CancelNote" />
-    </NoteTemplate>
-</ReaderSelection>
+<ReaderSelectionControls @ref="_selection"
+                         CopyRequested="OnCopy"
+                         AnnotationLocationNotFound="OnAnnotationLocationNotFound">
+    <NoteEditorTemplate Context="selection">
+        <AnnotationNoteEditor Annotation="selection.NoteAnnotation!"
+                              OnSave="selection.SaveNote"
+                              OnCancel="selection.CancelNote" />
+    </NoteEditorTemplate>
+</ReaderSelectionControls>
 
 @code {
     [Parameter] public EventCallback<string> OnCopy { get; set; }
     [Parameter] public EventCallback OnAnnotationLocationNotFound { get; set; }
-    private ReaderSelection? _selection;
 
-    private const string SelectionActionButtonClass =
-        "px-3 py-1 text-nowrap hover:bg-black/10 active:bg-black active:text-neutral-50 " +
-        "dark:hover:bg-white/15 dark:active:bg-white dark:active:text-neutral-900";
+    private ReaderSelectionControls? _selection;
 
     public Task RestoreHighlightsAsync() => _selection?.RestoreHighlightsAsync() ?? Task.CompletedTask;
+
     public Task NavigateToAnnotationAsync(BookAnnotation annotation) =>
         _selection?.NavigateToAnnotationAsync(annotation) ?? Task.CompletedTask;
 }

@@ -338,17 +338,10 @@
   </data>
   <data name="ANNOTATIONS" xml:space="preserve"><value>Highlights and notes</value></data>
   <data name="NO_ANNOTATIONS" xml:space="preserve"><value>No highlights or notes yet</value></data>
-  <data name="HIGHLIGHT" xml:space="preserve"><value>Highlight</value></data>
-  <data name="REMOVE_HIGHLIGHT" xml:space="preserve"><value>Remove highlight</value></data>
-  <data name="COMBINE" xml:space="preserve"><value>Combine</value></data>
   <data name="NOTE" xml:space="preserve"><value>Note</value></data>
   <data name="ADD_NOTE" xml:space="preserve"><value>Add note</value></data>
   <data name="EDIT_NOTE" xml:space="preserve"><value>Edit note</value></data>
   <data name="DELETE_NOTE" xml:space="preserve"><value>Delete note</value></data>
   <data name="DELETE_ANNOTATION" xml:space="preserve"><value>Delete</value></data>
-  <data name="COPY" xml:space="preserve"><value>Copy</value></data>
-  <data name="APPLY" xml:space="preserve"><value>Apply</value></data>
-  <data name="SELECTION_START" xml:space="preserve"><value>Move selection start</value></data>
-  <data name="SELECTION_END" xml:space="preserve"><value>Move selection end</value></data>
   <data name="ANNOTATION_LOCATION_NOT_FOUND" xml:space="preserve"><value>Annotation location could not be found</value></data>
 </root>
