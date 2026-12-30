@@ -21,21 +21,29 @@
                 {
                     <MudPaper @key="annotation.BookAnnotationId" Class="pa-3" Outlined="true" Elevation="0">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.overline" Color="Color.Secondary">
-                                @annotation.ChapterTitle
-                            </MudText>
+                            <div class="flex items-center justify-between">
+                                <MudText Typo="Typo.overline" Color="Color.Secondary">
+                                    @annotation.ChapterTitle
+                                </MudText>
+                                <MudIconButton
+                                    Size="Size.Small"
+                                    Variant="Variant.Text"
+                                    Icon="@Icons.Material.Filled.Delete"
+                                    Color="Color.Error"
+                                    OnClick="() => reader.DeleteAnnotationAsync(annotation)"/>
+                            </div>
                             <MudButton Variant="Variant.Text"
                                        Color="Color.Inherit"
                                        FullWidth="true"
-                                       Class="justify-start text-start"
-                                       StartIcon="@Icons.Material.Filled.FormatQuote"
                                        OnClick="() => reader.OpenAnnotationAsync(annotation)">
-                                @annotation.Text
+                                <p class="line-clamp-3 justify-start text-start italic">
+                                    @annotation.Text
+                                </p>
                             </MudButton>
                             @if (!string.IsNullOrWhiteSpace(annotation.Note))
                             {
                                 <MudText Typo="Typo.body2" Class="whitespace-pre-wrap">
-                                    @annotation.Note
+                                    @Translations.NOTE: @annotation.Note
                                 </MudText>
                                 <MudStack Row="true" Spacing="1">
                                     <MudButton Size="Size.Small"
@@ -64,13 +72,6 @@
                                     @Translations.ADD_NOTE
                                 </MudButton>
                             }
-                            <MudButton Size="Size.Small"
-                                       Variant="Variant.Text"
-                                       Color="Color.Error"
-                                       StartIcon="@Icons.Material.Filled.Delete"
-                                       OnClick="() => reader.DeleteAnnotationAsync(annotation)">
-                                @Translations.DELETE_ANNOTATION
-                            </MudButton>
                         </MudStack>
                     </MudPaper>
                 }
