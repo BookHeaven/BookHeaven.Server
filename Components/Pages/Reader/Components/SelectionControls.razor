@@ -5,31 +5,34 @@
                  EndHandleLabel="@ReaderStrings.Get("SELECTION_END")" CopyRequested="OnCopy"
                  AnnotationLocationNotFound="OnAnnotationLocationNotFound">
     <SelectionTemplate Context="selection">
-        <div id="reader-selection-action" class="fixed z-[1301] flex gap-1 rounded bg-white dark:bg-neutral-900 p-1 shadow-lg"
+        <div id="reader-selection-action"
+             class="fixed z-[1301] flex w-max items-center divide-x overflow-hidden rounded-full border text-lg select-none shadow-lg
+                    bg-white text-black border-black divide-black
+                    dark:bg-neutral-800 dark:text-white dark:border-neutral-400 dark:divide-neutral-400 dark:shadow-neutral-950"
              data-anchor-x="@selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture)"
              style="left: @(selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture))px; top: @(selection.SelectionActionTop.ToString(CultureInfo.InvariantCulture))px; visibility: @(selection.IsSelectionActionPositioned ? "visible" : "hidden")"
              @onclick:stopPropagation="true">
             @if (selection.IsEditedHighlightModified)
             {
-                <MudButton OnClick="selection.ApplyEditedHighlight">@ReaderStrings.Get("APPLY")</MudButton>
+                <button class="@SelectionActionButtonClass" @onclick="selection.ApplyEditedHighlight">@ReaderStrings.Get("APPLY")</button>
             }
             else
             {
                 @if (selection.SelectionActions.Contains(SelectionAction.Highlight))
                 {
-                    <MudButton OnClick="selection.ApplyHighlight">@ReaderStrings.Get("HIGHLIGHT")</MudButton>
+                    <button class="@SelectionActionButtonClass" @onclick="selection.ApplyHighlight">@ReaderStrings.Get("HIGHLIGHT")</button>
                 }
                 @if (selection.SelectionActions.Contains(SelectionAction.RemoveHighlight))
                 {
-                    <MudButton OnClick="selection.RemoveHighlight">@ReaderStrings.Get("REMOVE_HIGHLIGHT")</MudButton>
+                    <button class="@SelectionActionButtonClass" @onclick="selection.RemoveHighlight">@ReaderStrings.Get("REMOVE_HIGHLIGHT")</button>
                 }
-                <MudButton OnClick="selection.EditNote">@ReaderStrings.Get("NOTE")</MudButton>
+                <button class="@SelectionActionButtonClass" @onclick="selection.EditNote">@ReaderStrings.Get("NOTE")</button>
                 @if (selection.SelectionActions.Contains(SelectionAction.Combine))
                 {
-                    <MudButton OnClick="selection.CombineHighlights">@ReaderStrings.Get("COMBINE")</MudButton>
+                    <button class="@SelectionActionButtonClass" @onclick="selection.CombineHighlights">@ReaderStrings.Get("COMBINE")</button>
                 }
             }
-            <MudButton Class="reader-copy-action" OnClick="selection.CopySelection">@ReaderStrings.Get("COPY")</MudButton>
+            <button class="@SelectionActionButtonClass reader-copy-action" @onclick="selection.CopySelection">@ReaderStrings.Get("COPY")</button>
         </div>
     </SelectionTemplate>
     <NoteTemplate Context="selection">
@@ -41,6 +44,10 @@
     [Parameter] public EventCallback<string> OnCopy { get; set; }
     [Parameter] public EventCallback OnAnnotationLocationNotFound { get; set; }
     private ReaderSelection? _selection;
+
+    private const string SelectionActionButtonClass =
+        "px-3 py-1 text-nowrap hover:bg-black/10 active:bg-black active:text-neutral-50 " +
+        "dark:hover:bg-white/15 dark:active:bg-white dark:active:text-neutral-900";
 
     public Task RestoreHighlightsAsync() => _selection?.RestoreHighlightsAsync() ?? Task.CompletedTask;
     public Task NavigateToAnnotationAsync(BookAnnotation annotation) =>
