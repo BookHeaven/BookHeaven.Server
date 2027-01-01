@@ -4,12 +4,15 @@
 @attribute [Route(Urls.Collections)]
 <PageTitle>@Translations.COLLECTIONS</PageTitle>
 <ScrollToTop />
-<Container>
+<Container Class="flex h-full min-h-0 flex-col overflow-hidden">
 	<MudTable
 		T="Collection"
 		Breakpoint="Breakpoint.None"
 		Hover="true"
-		Items="_collections.OrderBy(c => c.SortOrder)">
+		Items="_collections.OrderBy(c => c.SortOrder)"
+		Class="min-h-0 flex-1"
+		Height="calc(100% - 64px)"
+		FixedHeader="true">
 		<HeaderContent>
 			<MudTh></MudTh>
 			<MudTh>@Translations.NAME</MudTh>
