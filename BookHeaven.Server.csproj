@@ -23,24 +23,9 @@
     <EmbeddedResource Remove="import\**" />
     <None Remove="data\**" />
     <None Remove="import\**" />
-    <EmbeddedResource Update="Localization\Translations.es.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Translations.es.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <Compile Update="Localization\Translations.es.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Translations.es.resx</DependentUpon>
-    </Compile>
     <EmbeddedResource Update="Localization\Translations.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Translations.Designer.cs</LastGenOutput>
+      <Public>true</Public>
     </EmbeddedResource>
-    <Compile Update="Localization\Translations.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Translations.resx</DependentUpon>
-    </Compile>
     <Compile Remove="screenshots\**" />
     <EmbeddedResource Remove="screenshots\**" />
     <Content Remove="screenshots\**" />
@@ -50,6 +35,7 @@
     <Content Remove="wwwroot\logo.svg" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" Version="5.0.0-1.25277.114" PrivateAssets="all" />
     <PackageReference Include="Google.Apis.Books.v1" Version="1.78.0.3331" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
