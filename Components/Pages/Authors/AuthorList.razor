@@ -3,7 +3,7 @@
 @attribute [Route(Urls.Authors)]
 <PageTitle>@Translations.AUTHORS</PageTitle>
 
-<Container>
+<Container Class="flex h-full min-h-0 flex-col overflow-hidden">
     <MudTable
         T="Author"
         Breakpoint="Breakpoint.None"
@@ -11,8 +11,10 @@
         Loading="_authors == null"
         OnRowClick="row => NavigationManager.NavigateTo(Urls.GetAuthorUrl(row.Item!.AuthorId))"
         Hover="true"
-        Dense="true">
         Dense="true"
+        Class="min-h-0 flex-1"
+        Height="calc(100% - 64px)"
+        FixedHeader="true"
         Filter="FilterAuthors">
         <ToolBarContent>
             <div class="flex w-full items-center">
