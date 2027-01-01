@@ -3,19 +3,34 @@
 @attribute [Route(Urls.Series)]
 <PageTitle>@Translations.SERIES_PLURAL</PageTitle>
 
-<Container>
+<Container Class="flex h-full min-h-0 flex-col overflow-hidden">
     <MudTable
+        T="Series"
         Breakpoint="Breakpoint.None"
         Items="_items"
         Loading="_items == null"
         Dense="true"
-        Hover="true">
+        Hover="true"
+        Class="min-h-0 flex-1"
+        Height="calc(100% - 64px)"
+        FixedHeader="true"
+        Filter="FilterSeries">
         <ToolBarContent>
             <div class="flex items-center w-full">
                 <span class="text-xl">Series</span>
+                <MudTextField T="string"
+                              @bind-Value="_searchTerm"
+                              Immediate="true"
+                              Clearable="true"
+                              Placeholder="Search series..."
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Search"
+                              Margin="Margin.Dense"
+                              Variant="Variant.Outlined"
+                              Class="ms-auto max-w-64" />
                 <MudButton
                     OnClick="OpenNewSeriesDialog"
-                    Class="ms-auto"
+                    Class="ms-4"
                     StartIcon="@Icons.Material.Filled.Add"
                     Variant="Variant.Filled"
                     Color="Color.Tertiary">
@@ -69,9 +84,14 @@
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     
     private List<Series>? _items;
+    private string _searchTerm = string.Empty;
     
     private bool _isDialogOpen;
     private string _newSeriesName = string.Empty;
+
+    private bool FilterSeries(Series series) =>
+        string.IsNullOrWhiteSpace(_searchTerm)
+        || series.Name?.Contains(_searchTerm, StringComparison.OrdinalIgnoreCase) == true;
 
     protected override async Task OnInitializedAsync()
     {
