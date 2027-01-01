@@ -24,8 +24,13 @@
 
 These obviously don't carry any metadata by themselves, but they can include a ComicInfo.xml file that contains metadata. BookHeaven will read this file if present and use it to populate the metadata. 
 
-If you have a CBZ or CB7 file without a ComicInfo.xml file, you can still edit the book's metadata manually in BookHeaven, and the changes will be saved back into a ComicInfo.xml file that will be created inside the archive.
+If you have a CBZ or CB7 file without a ComicInfo.xml file, the filename will be used as the title, and you can still edit the metadata manually in BookHeaven. The changes will be saved back into a ComicInfo.xml file that will be created inside the archive.
+
+### What if the ComicInfo.xml file is outside the archive?
+That is not supported. The ComicInfo.xml file must be inside the archive for BookHeaven to read it.
 
 ### Why not CBR?
 
-CBR files are RAR archives, which are proprietary and you should avoid using them if possible. CBZ and CB7 are ZIP and 7z archives respectively, which are open formats.
+CBR files are RAR archives, which are proprietary and may come with licensing shenanigans that I rather not deal with. CBZ and CB7 are ZIP and 7z archives, respectively, which are open formats and more recommended.
+
+To be fair, CB7 is pretty much a niche format, and you should probably use CBZ instead, but it is supported anyway, just in case.
