@@ -22,7 +22,7 @@
 	<MudSpacer />
 	@if (!IsEditing)
 	{
-		<MudTooltip Text="Read">
+		<MudTooltip Text="@Translations.READ">
 			<MudIconButton Icon="@Icons.Material.Filled.MenuBook" Color="Color.Primary" Href="@Urls.GetReaderUrl(_book.BookId)"/>
 		</MudTooltip>
 		<MudTooltip Text="@Translations.DOWNLOAD">
@@ -31,7 +31,7 @@
 		<MudTooltip Text="@Translations.EDIT">
 			<MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" OnClick="@EnableEditing"/>
 		</MudTooltip>
-		<MudTooltip Text="Delete book" Color="Color.Error">
+		<MudTooltip Text="@Translations.DELETE_BOOK" Color="Color.Error">
 			<MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@DeleteBook"/>
 		</MudTooltip>
 	}
@@ -50,7 +50,7 @@
 		<img src="@(_newCoverTempPath ?? UrlBuilder.CoverUrl(_book.BookId))" style="@Transitions.GetTransitionName("img", _book.BookId)" alt="" />
 		@if (IsEditing && _newCoverTempPath != null)
 		{
-			<MudAlert Class="mt-4" Severity="Severity.Warning">The new cover won't be applied until the changes are saved.</MudAlert>
+			<MudAlert Class="mt-4" Severity="Severity.Warning">@Translations.BOOK_COVER_SAVE_WARNING</MudAlert>
 		}
 	</div>
 	<div class="flex-1">
@@ -96,7 +96,7 @@
 					}
 					else
 					{
-						<MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" OnClick="() => _addingTags = true">Add Tag</MudButton>
+						<MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" OnClick="() => _addingTags = true">@Translations.ADD_TAG</MudButton>
 					}
 				}
 				else
@@ -140,7 +140,7 @@
 
 					<div class="gap-3 flex items-center">
 						<MudTooltip 
-							Text="Show reading history">
+							Text="@Translations.SHOW_READING_HISTORY">
 							<MudIconButton 
 								Icon="@Icons.Material.Filled.History"
 								Edge="Edge.Start"
@@ -198,10 +198,10 @@
 		else
 		{
 			<div class="mb-5 gap-3 flex">
-				<MudTooltip Text="Search Covers">
+				<MudTooltip Text="@Translations.SEARCH_COVERS">
 					<MudIconButton Icon="@Icons.Material.Rounded.ImageSearch" Variant="Variant.Filled" Color="Color.Tertiary" OnClick="@ShowFetchCoversDialog"/>
 				</MudTooltip>
-				<MudTooltip Text="Search Metadata">
+				<MudTooltip Text="@Translations.SEARCH_METADATA">
 					<MudIconButton Icon="@Icons.Material.Rounded.ManageSearch" Variant="Variant.Filled" Color="Color.Tertiary" OnClick="@ShowFetchMetadataDialog"/>
 				</MudTooltip>
 				<MudTooltip Text="@(!CoverExists ? Translations.ADD_COVER : Translations.REPLACE_COVER)">
@@ -216,7 +216,7 @@
 						</CustomContent>
 					</MudFileUpload>
 				</MudTooltip>
-				<MudTooltip Text="Replace ebook file">
+				<MudTooltip Text="@Translations.REPLACE_EBOOK_FILE">
 					<MudFileUpload T="IBrowserFile" FilesChanged="UploadEpubToTempPath" SelectedTemplate="file => builder => { }" Accept="@_book.Format.GetExtension()" Class="m-0">
 						<CustomContent Context="fileUpload">
 							<MudIconButton HtmlTag="label"
@@ -241,7 +241,7 @@
 					<MudDateOffsetPicker @bind-NullableValue="_book.Progress().EndDate" Label="@Translations.END_DATE" Required="false" />
 				</MudItem>
 				<MudItem xs="12" md="3">
-					<MudTextField @bind-Value="_book.Progress().ElapsedTime" HelperText="Hours:Minutes" Label="@Translations.READ_TIME" Variant="Variant.Filled" Converter="_timeReadConverter" Clearable="true"></MudTextField>
+					<MudTextField @bind-Value="_book.Progress().ElapsedTime" HelperText="@Translations.HOURS_MINUTES" Label="@Translations.READ_TIME" Variant="Variant.Filled" Converter="_timeReadConverter" Clearable="true"></MudTextField>
 				</MudItem>
 				<MudItem xs="12" md="3">
 					<MudNumericField @bind-Value="_book.Progress().Progress" Culture="CultureInfo.InvariantCulture" Format="0.##" Max="100" Min="0" Label="@Translations.PROGRESS" Variant="Variant.Filled"></MudNumericField>
@@ -249,7 +249,7 @@
 			</MudGrid>
 			<MudGrid Spacing="4" Style="min-width:300px;">
 				<MudItem xs="12">
-					<MudText Typo="Typo.h5" Class="uppercase">Metadata</MudText>
+					<MudText Typo="Typo.h5" Class="uppercase">@Translations.METADATA</MudText>
 				</MudItem>
 				<MudItem xs="12" md="6">
 					<MudTextField @bind-Value=_book.Title Label="@Translations.TITLE" Variant="Variant.Filled"></MudTextField>
@@ -264,7 +264,7 @@
 					<MudNumericField @bind-Value=_book.SeriesIndex Culture="CultureInfo.InvariantCulture" Label="@Translations.SERIES_INDEX" Variant="Variant.Filled"></MudNumericField>
 				</MudItem>
 				<MudItem xs="12" md="2">
-					<MudNumericField @bind-Value=_book.Volume Culture="CultureInfo.InvariantCulture" Label="Volume" Variant="Variant.Filled"></MudNumericField>
+					<MudNumericField @bind-Value=_book.Volume Culture="CultureInfo.InvariantCulture" Label="@Translations.VOLUME" Variant="Variant.Filled"></MudNumericField>
 				</MudItem>
 				<MudItem xs="12" md="4">
 					<MudTextField @bind-Value=_book.ISBN10 Label="ISBN-10" Variant="Variant.Filled"></MudTextField>
@@ -282,9 +282,9 @@
 					<MudDatePicker @bind-Date=_book.PublishedDate Label="@Translations.PUBLISHED" Variant="Variant.Filled"></MudDatePicker>
 				</MudItem>
 				<MudItem xs="12" md="4">
-					<MudSelect @bind-Value=_book.ReadingDirection Label="Reading Direction" Variant="Variant.Filled">
-						<MudSelectItem Value="ReadingDirection.LeftToRight">Left to right</MudSelectItem>
-						<MudSelectItem Value="ReadingDirection.RightToLeft">Right to left</MudSelectItem>
+					<MudSelect @bind-Value=_book.ReadingDirection Label="@Translations.READING_DIRECTION" Variant="Variant.Filled">
+						<MudSelectItem Value="ReadingDirection.LeftToRight">@Translations.LEFT_TO_RIGHT</MudSelectItem>
+						<MudSelectItem Value="ReadingDirection.RightToLeft">@Translations.RIGHT_TO_LEFT</MudSelectItem>
 					</MudSelect>
 				</MudItem>
 				<MudItem xs="12">
@@ -294,7 +294,7 @@
 
 			<MudGrid Spacing="4" Style="min-width:300px;" Class="mt-12 mb-12">
 				<MudItem xs="12">
-					<MudText Typo="Typo.h5" Class="uppercase">Credits</MudText>
+					<MudText Typo="Typo.h5" Class="uppercase">@Translations.CREDITS</MudText>
 				</MudItem>
 				@foreach (var creditEdit in _creditEdits)
 				{
@@ -302,14 +302,14 @@
 						<MudTextField @bind-Value=creditEdit.Name Label="@Translations.AUTHOR" list="authors" Clearable="true" Variant="Variant.Filled"></MudTextField>
 					</MudItem>
 					<MudItem xs="12" md="5">
-						<MudTextField @bind-Value=creditEdit.Role Label="Role" list="credit-roles" Clearable="true" Variant="Variant.Filled"></MudTextField>
+						<MudTextField @bind-Value=creditEdit.Role Label="@Translations.ROLE" list="credit-roles" Clearable="true" Variant="Variant.Filled"></MudTextField>
 					</MudItem>
 					<MudItem xs="12" md="2" Class="flex items-center justify-end">
 						<MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => _creditEdits.Remove(creditEdit))"></MudIconButton>
 					</MudItem>
 				}
 				<MudItem xs="12">
-					<MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" OnClick="@(() => _creditEdits.Add(new CreditEdit()))">Add Credit</MudButton>
+					<MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" OnClick="@(() => _creditEdits.Add(new CreditEdit()))">@Translations.ADD_CREDIT</MudButton>
 				</MudItem>
 			</MudGrid>
 
@@ -342,7 +342,7 @@
 	Anchor="Anchor.Bottom"
 	Elevation="5">
 	<MudDrawerHeader>
-		<MudText Typo="Typo.h6">Reading History</MudText>
+		<MudText Typo="Typo.h6">@Translations.READING_HISTORY</MudText>
 	</MudDrawerHeader>
 	@if (_showReadingHistory)
 	{

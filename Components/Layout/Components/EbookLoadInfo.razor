@@ -11,7 +11,7 @@
 <MudCard Elevation="3" Class="animate-slide-in-bottom animate-duration-100">
 	<MudCardContent>
 		<div class="flex items-center justify-between">
-			<span>Importing books...</span>
+			<span>@Translations.IMPORTING_BOOKS</span>
 			@if (Processed == Total)
 			{
 				<MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Medium"></MudIcon>
@@ -25,7 +25,7 @@
 			<span>@Processed/@Total</span>
 			@if (Failed > 0)
 			{
-				<span class="text-red-400">@Failed failed</span>
+				<span class="text-red-400">@string.Format(Translations.FAILED_COUNT, Failed)</span>
 			}
 		</div>
 	</MudCardContent>

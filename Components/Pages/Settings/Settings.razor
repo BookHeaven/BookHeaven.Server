@@ -11,11 +11,11 @@
 </Topbar>
 <Container Class="flex flex-col gap-10">
 	<section>
-		<h1 class="mb-3">UI</h1>
+		<h1 class="mb-3">@Translations.UI</h1>
 		<MudStack Spacing="5">
 			<MudSelect @bind-Value="_serverSettings.Culture" Label="@Translations.LANGUAGE" Variant="Variant.Filled" Class="flex-grow-0 min-w-[300px]">
-				<MudSelectItem Value="@("es-ES")">Español</MudSelectItem>
-				<MudSelectItem Value="@("en-US")">English</MudSelectItem>
+				<MudSelectItem Value="@("es-ES")">@Translations.LANG_ES</MudSelectItem>
+				<MudSelectItem Value="@("en-US")">@Translations.LANG_EN</MudSelectItem>
 			</MudSelect>
 			@{
 				var date = DateTime.Parse("2020-01-28");

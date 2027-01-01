@@ -21,9 +21,9 @@
 			</Found>
 			<NotFound>
 				<LayoutView Layout="@typeof(EmptyLayout)">
-					<PageTitle>404 - Not found</PageTitle>
+					<PageTitle>404 - @Translations.SERVER_NOT_FOUND_TITLE</PageTitle>
 					<div class="inset-0 absolute flex flex-col items-center justify-center">
-						<h1 class="text-5xl mb-5">Whatever you are looking for, it's gone</h1>
+						<h1 class="text-5xl mb-5">@Translations.SERVER_NOT_FOUND_MESSAGE</h1>
 					</div>
 				</LayoutView>
 			</NotFound>

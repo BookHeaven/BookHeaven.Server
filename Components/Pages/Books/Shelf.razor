@@ -40,7 +40,7 @@
 	else
 	{
 		<div class="text-xl sm:text-2xl ms-2">
-			<span>Collection:</span>
+			<span>@Translations.COLLECTION_PREFIX</span>
 			<span class="text-nowrap text-(--mud-palette-primary)">@BookManager.CurrentCollection!.Name</span>
 		</div>
 		<MudSpacer />
@@ -67,7 +67,7 @@
 					Color="Color.Secondary"
 					IconSize="Size.Large"
 					Size="Size.Large">
-					Select mode
+					@Translations.SELECT_MODE
 				</MudButton>
 			}
 			else
@@ -84,23 +84,23 @@
 					OnClick="OpenTagsDialog"
 					Color="Color.Primary"
 					Disabled="_selectedBooks.Count == 0">
-					Tags
+					@Translations.TAGS
 				</MudButton>
 				<MudButton
 					OnClick="OpenMetadataDialog"
 					Color="Color.Primary"
 					Disabled="_selectedBooks.Count == 0">
-					Edit
+					@Translations.EDIT
 				</MudButton>
 				<MudButton
 					OnClick="@DeleteBooks"
 					Color="Color.Error"
 					Disabled="_selectedBooks.Count == 0">
-					Delete
+					@Translations.DELETE_ACTION
 				</MudButton>
 				<MudSpacer/>
 			
-				<span class="font-bold ms-auto text-nowrap">@_selectedBooks.Count selected</span>
+				<span class="font-bold ms-auto text-nowrap">@string.Format(Translations.SELECTED_COUNT, _selectedBooks.Count)</span>
 			}
 		</BottomToolbar>
 	}
@@ -241,11 +241,14 @@ else
 
 	private async Task DeleteBooks()
 	{
+		var confirmationMessage = _selectedBooks.Count == 1
+			? Translations.DELETE_BOOKS_CONFIRM_ONE
+			: Translations.DELETE_BOOKS_CONFIRM_OTHER;
 		var result = await AlertService.ShowConfirmationAsync(
-			"Delete Books", 
-			$"You are about to delete {_selectedBooks.Count} book{(_selectedBooks.Count > 1 ? "s" : "")}.<br/>This will delete the progress for all profiles.<br/><br/>The books won't be removed from your devices but you won't be able to sync their progress anymore.<br/><br/>This action cannot be undone!", 
-			accept: "Delete", 
-			cancel: "Cancel");
+			Translations.DELETE_BOOKS_TITLE,
+			string.Format(confirmationMessage, _selectedBooks.Count),
+			accept: Translations.DELETE_ACTION,
+			cancel: Translations.CANCEL);
 		if(!result) return;
 		
 		foreach (var selectedBook in _selectedBooks)

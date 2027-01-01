@@ -12,7 +12,7 @@
         @bind-Value="_searchTerm"
         Immediate="true"
         Clearable="true"
-        Placeholder="Search..."
+        Placeholder="@Translations.SEARCH"
         Adornment="Adornment.Start"
         AdornmentIcon="@Icons.Material.Filled.Search"
         Margin="Margin.Dense"
@@ -42,7 +42,7 @@
         }
         else
         {
-            <MudText>No matching items</MudText>
+            <MudText>@Translations.NO_MATCHING_ITEMS</MudText>
         }
     </div>
 </article>

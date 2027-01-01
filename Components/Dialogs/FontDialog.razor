@@ -3,7 +3,7 @@
 @using BookHeaven.Core.Features.Fonts
 <MudDialog>
 	<DialogContent>
-		<MudTextField Class="mb-5" Label="Font Name" HelperText="It can be whatever you want" Variant="Variant.Filled" @bind-Value="_fontFamily"/>
+		<MudTextField Class="mb-5" Label="@Translations.FONT_NAME" HelperText="@Translations.FONT_NAME_HELP" Variant="Variant.Filled" @bind-Value="_fontFamily"/>
 
 		<MudFileUpload
 			T="IReadOnlyList<IBrowserFile>"
@@ -21,30 +21,30 @@
 			<CustomContent Context="fileUpload">
 				<MudPaper Height="@DropZoneHeight" Class="@DropZoneClass" Outlined="true" @onclick="fileUpload.OpenFilePickerAsync">
 					<MudStack Class="select-none">
-						<MudText Color="Color.Secondary">Drop font files here</MudText>
-						<MudText Color="Color.Secondary">- OR -</MudText>
-						<MudText Color="Color.Secondary">Click to open file picker</MudText>
+						<MudText Color="Color.Secondary">@Translations.DROP_FONT_FILES</MudText>
+						<MudText Color="Color.Secondary">— @Translations.OR —</MudText>
+						<MudText Color="Color.Secondary">@Translations.OPEN_FILE_PICKER</MudText>
 					</MudStack>
 				</MudPaper>
 			</CustomContent>
 		</MudFileUpload>
 		@if (_variants.Count > 0)
 		{
-			<MudText Typo="Typo.h6" Class="mt-5">Variants</MudText>
+			<MudText Typo="Typo.h6" Class="mt-5">@Translations.VARIANTS</MudText>
 			<div class="grid grid-cols-[2fr_120px_120px_50px] items-center justify-center p-2 gap-5">
 				@foreach (var variant in _variants.OrderByDescending(v => v.Style).ThenByDescending(v => v.Weight))
 				{
 					<MudText>@variant.FileName</MudText>
-					<MudSelect Label="Style" @bind-Value="variant.Style" Variant="Variant.Filled" Margin="Margin.Dense">
+					<MudSelect Label="@Translations.STYLE" @bind-Value="variant.Style" Variant="Variant.Filled" Margin="Margin.Dense">
 						@foreach (var style in _styles)
 						{
-							<MudSelectItem Value="@style">@style</MudSelectItem>
+							<MudSelectItem Value="@style">@(style switch { "all" => Translations.ALL, "normal" => Translations.NORMAL, "italic" => Translations.ITALIC, _ => style })</MudSelectItem>
 						}
 					</MudSelect>
-					<MudSelect Label="Weight" @bind-Value="variant.Weight" Variant="Variant.Filled" Margin="Margin.Dense">
+					<MudSelect Label="@Translations.WEIGHT" @bind-Value="variant.Weight" Variant="Variant.Filled" Margin="Margin.Dense">
 						@foreach (var weight in _weights)
 						{
-							<MudSelectItem Value="@weight">@weight</MudSelectItem>
+							<MudSelectItem Value="@weight">@(weight switch { "all" => Translations.ALL, "normal" => Translations.NORMAL, "bold" => Translations.BOLD, _ => weight })</MudSelectItem>
 						}
 					</MudSelect>
 					<div class="mx-auto">
@@ -70,19 +70,19 @@
 					}
 				</style>
 				<MudExpansionPanels Outlined="false" Elevation="0">
-					<MudExpansionPanel Class="bg-neutral-300 text-black" Text="Preview">
+					<MudExpansionPanel Class="bg-neutral-300 text-black" Text="@Translations.PREVIEW">
 						<div id="font-@_variants.First().Family" class="font-normal not-italic">
-							<span class="text-neutral-700 uppercase">Regular</span>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi at. </p>
-							<span class="text-neutral-700 uppercase">Bold</span>
-							<p class="font-bold">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi at.</p>
-							<span class="text-neutral-700 uppercase">Italic</span>
-							<p class="italic">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi at.</p>
-							<span class="text-neutral-700 uppercase">Bold Italic</span>
-							<p class="font-bold italic">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi at.</p>
-							<span class="text-neutral-700 uppercase">Sample</span>
-							<p class="text-justify text-pretty italic m-6 mt-2">A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart.</p>
-							<p class="text-justify text-pretty indent-4">I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere tranquil existence, that I neglect my talents. I should be incapable of drawing a single stroke at the present moment.</p>
+							<span class="text-neutral-700 uppercase">@Translations.REGULAR</span>
+							<p>@Translations.FONT_SAMPLE_PARAGRAPH</p>
+							<span class="text-neutral-700 uppercase">@Translations.BOLD</span>
+							<p class="font-bold">@Translations.FONT_SAMPLE_PARAGRAPH</p>
+							<span class="text-neutral-700 uppercase">@Translations.ITALIC</span>
+							<p class="italic">@Translations.FONT_SAMPLE_PARAGRAPH</p>
+							<span class="text-neutral-700 uppercase">@Translations.BOLD_ITALIC</span>
+							<p class="font-bold italic">@Translations.FONT_SAMPLE_PARAGRAPH</p>
+							<span class="text-neutral-700 uppercase">@Translations.SAMPLE</span>
+							<p class="text-justify text-pretty italic m-6 mt-2">@Translations.FONT_SAMPLE_ITALIC</p>
+							<p class="text-justify text-pretty indent-4">@Translations.FONT_SAMPLE_PARAGRAPH</p>
 						</div>
 					</MudExpansionPanel>
 				</MudExpansionPanels>
@@ -92,10 +92,10 @@
 	<DialogActions>
 		@if (!string.IsNullOrEmpty(Family))
 		{
-			<MudButton Class="me-auto" OnClick="async () => await DeleteFont()" Color="Color.Error">Delete</MudButton>
+			<MudButton Class="me-auto" OnClick="async () => await DeleteFont()" Color="Color.Error">@Translations.DELETE_ACTION</MudButton>
 		}
-		<MudButton OnClick="() => MudDialog.Cancel()" Color="Color.Warning">Cancel</MudButton>
-		<MudButton OnClick="async () => await Save()" Color="Color.Primary">Save</MudButton>
+		<MudButton OnClick="() => MudDialog.Cancel()" Color="Color.Warning">@Translations.CANCEL</MudButton>
+		<MudButton OnClick="async () => await Save()" Color="Color.Primary">@Translations.SAVE</MudButton>
 	</DialogActions>
 </MudDialog>
 
@@ -169,7 +169,11 @@
 
 	private async Task DeleteFont()
 	{
-		var result = await AlertService.ShowConfirmationAsync("Warning", "Do you really want to delete this font?", accept: "Yes", cancel: "No");
+		var result = await AlertService.ShowConfirmationAsync(
+			Translations.WARNING,
+			Translations.DELETE_FONT_CONFIRM,
+			accept: Core.Localization.Translations.YES,
+			cancel: Core.Localization.Translations.NO);
 		if (result == true)
 		{
 			var deleteFont = await Sender.Send(new DeleteFont.Command(Family!));
@@ -191,18 +195,18 @@
 	{
 		if (!string.IsNullOrEmpty(Family))
 		{
-			await AlertService.ShowToastAsync("Font editing not implemented yet");
+			await AlertService.ShowToastAsync(Translations.FONT_EDITING_NOT_IMPLEMENTED);
 			return;
 		}
 		if (string.IsNullOrEmpty(_fontFamily))
 		{
-			await AlertService.ShowToastAsync("Font family name is required", AlertSeverity.Error);
+			await AlertService.ShowToastAsync(Translations.FONT_FAMILY_REQUIRED, AlertSeverity.Error);
 			return;
 		}
 		
 		if (_variants.Count == 0)
 		{
-			await AlertService.ShowToastAsync("At least one font file is required", AlertSeverity.Error);
+			await AlertService.ShowToastAsync(Translations.FONT_FILE_REQUIRED, AlertSeverity.Error);
 			return;
 		}
 

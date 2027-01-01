@@ -1,5 +1,5 @@
 ﻿@using BookHeaven.EbookManager.Entities
-<div class="text-center font-bold p-2">Index</div>
+<div class="text-center font-bold p-2">@Translations.INDEX</div>
 <CascadingValue Value="CurrentChapterId">
 	<div class="overflow-y-auto p-5">
 		@foreach (var chapter in Chapters ?? [])

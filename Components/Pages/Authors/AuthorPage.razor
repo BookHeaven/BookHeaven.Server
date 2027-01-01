@@ -33,7 +33,7 @@
 			{
 				<div class="h-[375px] bg-slate-600 flex flex-col items-center justify-center">
 					<MudIcon Icon="@Icons.Material.Rounded.PersonOff" Size="Size.Large"/>
-					<span>No image</span>
+					<span>@Translations.NO_IMAGE</span>
 				</div>
 			}
 			else
@@ -43,7 +43,7 @@
 			@if (!_editMode)
 			{
 				<div class="p-2 bg-slate-700">
-					<p class="text-center">@BooksRead finished out of @_author.Books.Count</p>
+					<p class="text-center">@string.Format(Translations.AUTHOR_BOOKS_FINISHED, BooksRead, _author.Books.Count)</p>
 				</div>
 			}
 			
@@ -61,7 +61,7 @@
 			{
 				<MudTextField Class="mb-5" Label="@Translations.NAME" @bind-Value="_author.Name" Variant="Variant.Filled"/>
 				<RichTextEditor
-					Label="Biography / Info"
+					Label="@Translations.DESCRIPTION"
 					@bind-Value="_author.Biography"
 					/>
 				//<MudTextField Label="Biography" Lines="12" @bind-Value="_author.Biography" Variant="Variant.Filled"/>
@@ -71,7 +71,7 @@
 	</div>
 	@if (!_editMode)
 	{
-		<h2 class="mb-5">@_author.Books.Count @(_author.Books.Count > 1 ? "books" : "book")</h2>
+		<h2 class="mb-5">@string.Format(_author.Books.Count == 1 ? Translations.BOOK_COUNT_ONE : Translations.BOOK_COUNT_OTHER, _author.Books.Count)</h2>
 		<BookGrid Books="_author.Books.OrderBy(b => b.Author?.Name).ThenBy(b => b.Series?.Name).ThenBy(b => b.SeriesIndex).ToList()" />
 	}
 	

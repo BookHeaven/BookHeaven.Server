@@ -57,7 +57,7 @@
 			Color="Color.Primary"
 			Variant="Variant.Filled"
 			StartIcon="@Icons.Material.Filled.OpenInNew">
-			Open preview
+			@Translations.OPEN_PREVIEW
 		</MudButton>
 	</div>
 	@switch (_collection)
@@ -80,7 +80,7 @@
 			break;
 		case SimpleCollection simpleCollection:
 			<section>
-				<MudText Class="text-2xl 2xl:text-4xl" Color="Color.Primary">Select books</MudText>
+				<MudText Class="text-2xl 2xl:text-4xl" Color="Color.Primary">@Translations.SELECT_BOOKS</MudText>
 				<MudDivider Class="my-2" />
 				<BookGrid 
 					IsLoading="_isLoading" 
@@ -96,7 +96,7 @@
 
 <MudDialog @bind-Visible="_showDialog" Options="_dialogOptions">
 	<TitleContent>
-		<MudText Class="text-2xl 2xl:text-4xl">Preview</MudText>
+		<MudText Class="text-2xl 2xl:text-4xl">@Translations.PREVIEW</MudText>
 	</TitleContent>
 	<DialogContent>
 		<BookGrid IsLoading="_isLoading" Books="_books.ApplyCollectionFilter(_collection!).ApplyDefaultSorting().ToList()" IsInteractive="false"/>
@@ -110,7 +110,7 @@
 	[CascadingParameter] public SelectedProfile SelectedProfile { get; set; } = null!;
 	[Parameter] public Guid? CollectionId { get; set; }
 	
-	private string PageTitle => CollectionId is null ? "Create collection" : "Edit collection";
+	private string PageTitle => CollectionId is null ? Translations.CREATE_COLLECTION : Translations.EDIT_COLLECTION;
 	
 	private bool _isLoading = true;
 	

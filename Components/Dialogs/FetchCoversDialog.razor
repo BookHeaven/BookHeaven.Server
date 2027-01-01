@@ -6,7 +6,7 @@
 			<MudTextField 
 				@bind-Value="Title" 
 				Variant="Variant.Outlined" 
-				Label="Search by" 
+				Label="@Translations.SEARCH_BY"
 				Adornment="Adornment.End" 
 				Immediate="true"
 				AdornmentIcon="@Icons.Material.Filled.Search"
@@ -30,7 +30,7 @@
 		else if (_coverUrls.Count == 0)
 		{
 			<div class="flex items-center justify-center">
-				<MudAlert Severity="Severity.Info">No covers found for this book.</MudAlert>
+				<MudAlert Severity="Severity.Info">@Translations.NO_COVERS_FOUND</MudAlert>
 			</div>
 		}
 		else
@@ -48,7 +48,7 @@
 		}
 	</DialogContent>
 	<DialogActions>
-		<MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@string.IsNullOrWhiteSpace(_selectedCoverUrl)" OnClick="@Apply">Apply</MudButton>
+		<MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@string.IsNullOrWhiteSpace(_selectedCoverUrl)" OnClick="@Apply">@Translations.APPLY</MudButton>
 	</DialogActions>
 </MudDialog>
 

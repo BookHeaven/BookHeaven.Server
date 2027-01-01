@@ -2,24 +2,24 @@
 @using BookHeaven.Core.Shared
 <MudDialog>
 	<TitleContent>
-		Manage tags
+		@Translations.MANAGE_TAGS
 	</TitleContent>
 	<DialogContent>
 		<MudTextField
 			@bind-Value="_tags"
-			Label="Tags"
-			Placeholder="Comma separated list of tags"
+			Label="@Translations.TAGS"
+			Placeholder="@Translations.COMMA_SEPARATED_TAGS"
 			Immediate="true"
 			Variant="Variant.Outlined"/>
 		<MudSelect
 			@bind-Value="_action"
-			Label="Action"
+			Label="@Translations.ACTION"
 			Variant="Variant.Outlined">
-			<MudSelectItem Value="Action.Add">Add</MudSelectItem>
-			<MudSelectItem Value="Action.Remove">Remove</MudSelectItem>
+			<MudSelectItem Value="Action.Add">@Translations.ADD</MudSelectItem>
+			<MudSelectItem Value="Action.Remove">@Translations.REMOVE</MudSelectItem>
 		</MudSelect>
 		<MudDivider Class="my-5" />
-		<span class="text-xl">Preview</span>
+		<span class="text-xl">@Translations.PREVIEW</span>
 		<MudTable
 			Class="flex-1"
 			T="Book"
@@ -29,15 +29,15 @@
 			Dense="true">
 			<HeaderContent>
 				<MudTh></MudTh>
-				<MudTh>Before</MudTh>
-				<MudTh>After</MudTh>
+				<MudTh>@Translations.BEFORE</MudTh>
+				<MudTh>@Translations.AFTER</MudTh>
 			</HeaderContent>
 			<RowTemplate>
 				<MudTd>@context.Title</MudTd>
 				<MudTd>
 					@if(context.Tags.Count == 0) 
 					{
-						<span class="text-sm text-gray-500 italic">No tags</span>
+						<span class="text-sm text-gray-500 italic">@Translations.NO_TAGS</span>
 					}
 					else
 					{
@@ -47,7 +47,7 @@
 				<MudTd>
 					@if(Preview.First(b => b.BookId == context.BookId).Tags.Count == 0) 
 					{
-						<span class="text-sm text-gray-500 italic">No tags</span>
+						<span class="text-sm text-gray-500 italic">@Translations.NO_TAGS</span>
 					}
 					else
 					{
@@ -58,7 +58,7 @@
 		</MudTable>
 	</DialogContent>
 	<DialogActions>
-		<MudButton OnClick="Apply" Color="Color.Primary" Variant="Variant.Filled">Apply</MudButton>
+		<MudButton OnClick="Apply" Color="Color.Primary" Variant="Variant.Filled">@Translations.APPLY</MudButton>
 	</DialogActions>
 </MudDialog>
 
@@ -136,7 +136,7 @@
 			}
 		}
 
-		Snackbar.Add("Tags updated successfully", Severity.Success);
+		Snackbar.Add(Translations.TAGS_UPDATED, Severity.Success);
 		MudDialog.Close();
 	}
 }

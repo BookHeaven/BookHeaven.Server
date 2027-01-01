@@ -344,4 +344,126 @@
   <data name="DELETE_NOTE" xml:space="preserve"><value>Delete note</value></data>
   <data name="DELETE_ANNOTATION" xml:space="preserve"><value>Delete</value></data>
   <data name="ANNOTATION_LOCATION_NOT_FOUND" xml:space="preserve"><value>Annotation location could not be found</value></data>
+  <data name="READ" xml:space="preserve"><value>Read</value></data>
+  <data name="DELETE_BOOK" xml:space="preserve"><value>Delete book</value></data>
+  <data name="BOOK_COVER_SAVE_WARNING" xml:space="preserve"><value>The new cover won't be applied until you save your changes.</value></data>
+  <data name="ADD_TAG" xml:space="preserve"><value>Add tag</value></data>
+  <data name="SHOW_READING_HISTORY" xml:space="preserve"><value>Show reading history</value></data>
+  <data name="SEARCH_COVERS" xml:space="preserve"><value>Search covers</value></data>
+  <data name="SEARCH_METADATA" xml:space="preserve"><value>Search metadata</value></data>
+  <data name="REPLACE_EBOOK_FILE" xml:space="preserve"><value>Replace ebook file</value></data>
+  <data name="HOURS_MINUTES" xml:space="preserve"><value>Hours:Minutes</value></data>
+  <data name="METADATA" xml:space="preserve"><value>Metadata</value></data>
+  <data name="VOLUME" xml:space="preserve"><value>Volume</value></data>
+  <data name="READING_DIRECTION" xml:space="preserve"><value>Reading direction</value></data>
+  <data name="LEFT_TO_RIGHT" xml:space="preserve"><value>Left to right</value></data>
+  <data name="RIGHT_TO_LEFT" xml:space="preserve"><value>Right to left</value></data>
+  <data name="CREDITS" xml:space="preserve"><value>Credits</value></data>
+  <data name="ROLE" xml:space="preserve"><value>Role</value></data>
+  <data name="ADD_CREDIT" xml:space="preserve"><value>Add credit</value></data>
+  <data name="AUTHOR_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Search authors...</value></data>
+  <data name="NO_AUTHORS_FOUND" xml:space="preserve"><value>No authors found.</value></data>
+  <data name="NO_IMAGE" xml:space="preserve"><value>No image</value></data>
+  <data name="AUTHOR_BOOKS_FINISHED" xml:space="preserve"><value>Books finished: {0} of {1}</value></data>
+  <data name="BOOK_COUNT_ONE" xml:space="preserve"><value>{0} book</value></data>
+  <data name="BOOK_COUNT_OTHER" xml:space="preserve"><value>{0} books</value></data>
+  <data name="SERIES_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Search series...</value></data>
+  <data name="NO_SERIES_FOUND" xml:space="preserve"><value>No series found.</value></data>
+  <data name="COLLECTION_PREFIX" xml:space="preserve"><value>Collection:</value></data>
+  <data name="SELECT_MODE" xml:space="preserve"><value>Select mode</value></data>
+  <data name="SELECTED_COUNT" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="DELETE_BOOKS_TITLE" xml:space="preserve"><value>Delete books</value></data>
+  <data name="DELETE_BOOKS_CONFIRM_ONE" xml:space="preserve"><value>You're about to delete {0} book.&lt;br/&gt;This will remove the reading progress for all profiles.&lt;br/&gt;&lt;br/&gt;The book will remain on your devices, but you won't be able to sync its progress anymore.&lt;br/&gt;&lt;br/&gt;This action can't be undone.</value></data>
+  <data name="DELETE_BOOKS_CONFIRM_OTHER" xml:space="preserve"><value>You're about to delete {0} books.&lt;br/&gt;This will remove the reading progress for all profiles.&lt;br/&gt;&lt;br/&gt;The books will remain on your devices, but you won't be able to sync their progress anymore.&lt;br/&gt;&lt;br/&gt;This action can't be undone.</value></data>
+  <data name="DELETE_COLLECTION_TITLE" xml:space="preserve"><value>Delete collection</value></data>
+  <data name="DELETE_COLLECTION_CONFIRM" xml:space="preserve"><value>Are you sure you want to delete this collection?&lt;br/&gt;This action can't be undone.</value></data>
+  <data name="PREVIEW" xml:space="preserve"><value>Preview</value></data>
+  <data name="INDEX_CONFLICT" xml:space="preserve"><value>Two books can't have the same index in a series.</value></data>
+  <data name="SERIES_INDEX_REQUIRED" xml:space="preserve"><value>Every book in a series needs an index.</value></data>
+  <data name="NO_AUTHOR" xml:space="preserve"><value>No author</value></data>
+  <data name="NO_SERIES" xml:space="preserve"><value>No series</value></data>
+  <data name="BEFORE" xml:space="preserve"><value>Before</value></data>
+  <data name="AFTER" xml:space="preserve"><value>After</value></data>
+  <data name="APPLY" xml:space="preserve"><value>Apply</value></data>
+  <data name="METADATA_UPDATED" xml:space="preserve"><value>Metadata updated successfully.</value></data>
+  <data name="MANAGE_TAGS" xml:space="preserve"><value>Manage tags</value></data>
+  <data name="COMMA_SEPARATED_TAGS" xml:space="preserve"><value>Comma-separated list of tags</value></data>
+  <data name="ACTION" xml:space="preserve"><value>Action</value></data>
+  <data name="ADD" xml:space="preserve"><value>Add</value></data>
+  <data name="REMOVE" xml:space="preserve"><value>Remove</value></data>
+  <data name="NO_TAGS" xml:space="preserve"><value>No tags</value></data>
+  <data name="TAGS_UPDATED" xml:space="preserve"><value>Tags updated successfully.</value></data>
+  <data name="SEARCH_BY" xml:space="preserve"><value>Search by</value></data>
+  <data name="NO_COVERS_FOUND" xml:space="preserve"><value>No covers found for this book.</value></data>
+  <data name="METADATA_PROVIDER" xml:space="preserve"><value>Metadata provider</value></data>
+  <data name="GOOGLE_BOOKS" xml:space="preserve"><value>Google Books</value></data>
+  <data name="OPEN_LIBRARY" xml:space="preserve"><value>Open Library</value></data>
+  <data name="NO_METADATA_FOUND" xml:space="preserve"><value>No metadata found for this book.</value></data>
+  <data name="FONT_NAME" xml:space="preserve"><value>Font name</value></data>
+  <data name="FONT_NAME_HELP" xml:space="preserve"><value>Choose any name you like.</value></data>
+  <data name="DROP_FONT_FILES" xml:space="preserve"><value>Drop font files here</value></data>
+  <data name="OR" xml:space="preserve"><value>or</value></data>
+  <data name="OPEN_FILE_PICKER" xml:space="preserve"><value>Click to choose files</value></data>
+  <data name="VARIANTS" xml:space="preserve"><value>Variants</value></data>
+  <data name="STYLE" xml:space="preserve"><value>Style</value></data>
+  <data name="WEIGHT" xml:space="preserve"><value>Weight</value></data>
+  <data name="REGULAR" xml:space="preserve"><value>Regular</value></data>
+  <data name="BOLD" xml:space="preserve"><value>Bold</value></data>
+  <data name="ITALIC" xml:space="preserve"><value>Italic</value></data>
+  <data name="BOLD_ITALIC" xml:space="preserve"><value>Bold italic</value></data>
+  <data name="SAMPLE" xml:space="preserve"><value>Sample</value></data>
+  <data name="FONT_SAMPLE_ITALIC" xml:space="preserve"><value>A quiet calm has filled my whole being on this bright spring morning.</value></data>
+  <data name="FONT_SAMPLE_PARAGRAPH" xml:space="preserve"><value>I am alone, enjoying the beauty of this place and the peaceful feeling of the day.</value></data>
+  <data name="DELETE_FONT_CONFIRM" xml:space="preserve"><value>Do you really want to delete this font?</value></data>
+  <data name="FONT_EDITING_NOT_IMPLEMENTED" xml:space="preserve"><value>Font editing isn't available yet.</value></data>
+  <data name="FONT_FAMILY_REQUIRED" xml:space="preserve"><value>Enter a font family name.</value></data>
+  <data name="FONT_FILE_REQUIRED" xml:space="preserve"><value>Add at least one font file.</value></data>
+  <data name="NO_COLLECTIONS_FOUND" xml:space="preserve"><value>No collections found.</value></data>
+  <data name="NO_MATCHING_ITEMS" xml:space="preserve"><value>No matching items.</value></data>
+  <data name="CREATE_COLLECTION" xml:space="preserve"><value>Create collection</value></data>
+  <data name="EDIT_COLLECTION" xml:space="preserve"><value>Edit collection</value></data>
+  <data name="OPEN_PREVIEW" xml:space="preserve"><value>Open preview</value></data>
+  <data name="SELECT_BOOKS" xml:space="preserve"><value>Select books</value></data>
+  <data name="IMPORTING_BOOKS" xml:space="preserve"><value>Importing books...</value></data>
+  <data name="FAILED_COUNT" xml:space="preserve"><value>{0} failed</value></data>
+  <data name="FONT_COLLECTION" xml:space="preserve"><value>Font collection</value></data>
+  <data name="FONT_COLLECTION_DESCRIPTION" xml:space="preserve"><value>Add fonts here to make them available on your devices.</value></data>
+  <data name="UI" xml:space="preserve"><value>Interface</value></data>
+  <data name="PAGE_SETTINGS" xml:space="preserve"><value>Page settings</value></data>
+  <data name="TEXT_SETTINGS" xml:space="preserve"><value>Text settings</value></data>
+  <data name="DEFAULT" xml:space="preserve"><value>Default</value></data>
+  <data name="INDEX" xml:space="preserve"><value>Index</value></data>
+  <data name="SERVER_NOT_FOUND_TITLE" xml:space="preserve"><value>Page not found</value></data>
+  <data name="SERVER_NOT_FOUND_MESSAGE" xml:space="preserve"><value>We couldn't find the page you were looking for.</value></data>
+  <data name="ERROR_TITLE" xml:space="preserve"><value>Error</value></data>
+  <data name="ERROR_OCCURRED" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="REQUEST_ID" xml:space="preserve"><value>Request ID:</value></data>
+  <data name="DEVELOPMENT_MODE" xml:space="preserve"><value>Development mode</value></data>
+  <data name="DEVELOPMENT_MODE_WARNING" xml:space="preserve"><value>Using the Development environment shows more details about errors.</value></data>
+  <data name="DEVELOPMENT_MODE_SHOULD_BE_DISABLED" xml:space="preserve"><value>The Development environment should not be enabled in deployed applications. It may expose sensitive exception details to users.</value></data>
+  <data name="ENABLE_DEVELOPMENT_MODE" xml:space="preserve"><value>To debug locally, set the ASPNETCORE_ENVIRONMENT environment variable to Development and restart the app.</value></data>
+  <data name="METADATA_FETCH_FAILED" xml:space="preserve"><value>An unexpected error occurred while retrieving metadata.</value></data>
+  <data name="ALL" xml:space="preserve"><value>All</value></data>
+  <data name="NORMAL" xml:space="preserve"><value>Normal</value></data>
+  <data name="FONT_SIZE" xml:space="preserve"><value>Font size</value></data>
+  <data name="LETTER_SPACING" xml:space="preserve"><value>Letter spacing</value></data>
+  <data name="LINE_HEIGHT" xml:space="preserve"><value>Line height</value></data>
+  <data name="TEXT_INDENT" xml:space="preserve"><value>Text indent</value></data>
+  <data name="PARAGRAPH_SPACING" xml:space="preserve"><value>Paragraph spacing</value></data>
+  <data name="SEARCH" xml:space="preserve"><value>Search...</value></data>
+  <data name="SEARCH_AUTHORS" xml:space="preserve"><value>Search authors...</value></data>
+  <data name="LOADING" xml:space="preserve"><value>Loading...</value></data>
+  <data name="LANG_EN" xml:space="preserve"><value>English</value></data>
+  <data name="LANG_ES" xml:space="preserve"><value>Spanish</value></data>
+  <data name="REMOVE_IF_EMPTY" xml:space="preserve"><value>Remove if empty</value></data>
+  <data name="EDIT_METADATA" xml:space="preserve"><value>Edit metadata</value></data>
+  <data name="READING_HISTORY" xml:space="preserve"><value>Reading history</value></data>
+  <data name="DELETE_ACTION" xml:space="preserve"><value>Delete</value></data>
+  <data name="WARNING" xml:space="preserve"><value>Warning</value></data>
+  <data name="FONT" xml:space="preserve"><value>Font</value></data>
+  <data name="VERTICAL_MARGIN" xml:space="preserve"><value>Vertical margin</value></data>
+  <data name="HORIZONTAL_MARGIN" xml:space="preserve"><value>Horizontal margin</value></data>
+  <data name="DELETE_BOOK_CONFIRM" xml:space="preserve"><value>Are you sure you want to delete this book?&lt;br/&gt;&lt;br/&gt;This will remove the reading progress for all profiles.&lt;br/&gt;The book will remain on your devices, but you won't be able to sync its progress anymore.&lt;br/&gt;&lt;br/&gt;This action can't be undone.</value></data>
+  <data name="ADD_FONT" xml:space="preserve"><value>Add font</value></data>
+  <data name="VIEW_FONT" xml:space="preserve"><value>View font</value></data>
 </root>

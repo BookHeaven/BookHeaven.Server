@@ -344,4 +344,126 @@
   <data name="DELETE_NOTE" xml:space="preserve"><value>Eliminar nota</value></data>
   <data name="DELETE_ANNOTATION" xml:space="preserve"><value>Eliminar</value></data>
   <data name="ANNOTATION_LOCATION_NOT_FOUND" xml:space="preserve"><value>No se ha encontrado la ubicación de la anotación</value></data>
+  <data name="READ" xml:space="preserve"><value>Leer</value></data>
+  <data name="DELETE_BOOK" xml:space="preserve"><value>Eliminar libro</value></data>
+  <data name="BOOK_COVER_SAVE_WARNING" xml:space="preserve"><value>La nueva portada no se aplicará hasta que guardes los cambios.</value></data>
+  <data name="ADD_TAG" xml:space="preserve"><value>Añadir etiqueta</value></data>
+  <data name="SHOW_READING_HISTORY" xml:space="preserve"><value>Mostrar historial de lectura</value></data>
+  <data name="SEARCH_COVERS" xml:space="preserve"><value>Buscar portadas</value></data>
+  <data name="SEARCH_METADATA" xml:space="preserve"><value>Buscar metadatos</value></data>
+  <data name="REPLACE_EBOOK_FILE" xml:space="preserve"><value>Reemplazar archivo del libro</value></data>
+  <data name="HOURS_MINUTES" xml:space="preserve"><value>Horas:Minutos</value></data>
+  <data name="METADATA" xml:space="preserve"><value>Metadatos</value></data>
+  <data name="VOLUME" xml:space="preserve"><value>Volumen</value></data>
+  <data name="READING_DIRECTION" xml:space="preserve"><value>Dirección de lectura</value></data>
+  <data name="LEFT_TO_RIGHT" xml:space="preserve"><value>De izquierda a derecha</value></data>
+  <data name="RIGHT_TO_LEFT" xml:space="preserve"><value>De derecha a izquierda</value></data>
+  <data name="CREDITS" xml:space="preserve"><value>Créditos</value></data>
+  <data name="ROLE" xml:space="preserve"><value>Función</value></data>
+  <data name="ADD_CREDIT" xml:space="preserve"><value>Añadir crédito</value></data>
+  <data name="AUTHOR_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Buscar autores...</value></data>
+  <data name="NO_AUTHORS_FOUND" xml:space="preserve"><value>No se han encontrado autores.</value></data>
+  <data name="NO_IMAGE" xml:space="preserve"><value>Sin imagen</value></data>
+  <data name="AUTHOR_BOOKS_FINISHED" xml:space="preserve"><value>Libros terminados: {0} de {1}</value></data>
+  <data name="BOOK_COUNT_ONE" xml:space="preserve"><value>{0} libro</value></data>
+  <data name="BOOK_COUNT_OTHER" xml:space="preserve"><value>{0} libros</value></data>
+  <data name="SERIES_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Buscar series...</value></data>
+  <data name="NO_SERIES_FOUND" xml:space="preserve"><value>No se han encontrado series.</value></data>
+  <data name="COLLECTION_PREFIX" xml:space="preserve"><value>Colección:</value></data>
+  <data name="SELECT_MODE" xml:space="preserve"><value>Modo de selección</value></data>
+  <data name="SELECTED_COUNT" xml:space="preserve"><value>{0} seleccionados</value></data>
+  <data name="DELETE_BOOKS_TITLE" xml:space="preserve"><value>Eliminar libros</value></data>
+  <data name="DELETE_BOOKS_CONFIRM_ONE" xml:space="preserve"><value>Vas a eliminar {0} libro.&lt;br/&gt;Se eliminará el progreso de lectura de todos los perfiles.&lt;br/&gt;&lt;br/&gt;El libro permanecerá en tus dispositivos, pero ya no podrás sincronizar su progreso.&lt;br/&gt;&lt;br/&gt;Esta acción no se puede deshacer.</value></data>
+  <data name="DELETE_BOOKS_CONFIRM_OTHER" xml:space="preserve"><value>Vas a eliminar {0} libros.&lt;br/&gt;Se eliminará el progreso de lectura de todos los perfiles.&lt;br/&gt;&lt;br/&gt;Los libros permanecerán en tus dispositivos, pero ya no podrás sincronizar su progreso.&lt;br/&gt;&lt;br/&gt;Esta acción no se puede deshacer.</value></data>
+  <data name="DELETE_COLLECTION_TITLE" xml:space="preserve"><value>Eliminar colección</value></data>
+  <data name="DELETE_COLLECTION_CONFIRM" xml:space="preserve"><value>¿Seguro que quieres eliminar esta colección?&lt;br/&gt;Esta acción no se puede deshacer.</value></data>
+  <data name="PREVIEW" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="INDEX_CONFLICT" xml:space="preserve"><value>Dos libros no pueden tener el mismo índice dentro de una serie.</value></data>
+  <data name="SERIES_INDEX_REQUIRED" xml:space="preserve"><value>Todos los libros de una serie deben tener un índice.</value></data>
+  <data name="NO_AUTHOR" xml:space="preserve"><value>Sin autor</value></data>
+  <data name="NO_SERIES" xml:space="preserve"><value>Sin serie</value></data>
+  <data name="BEFORE" xml:space="preserve"><value>Antes</value></data>
+  <data name="AFTER" xml:space="preserve"><value>Después</value></data>
+  <data name="APPLY" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="METADATA_UPDATED" xml:space="preserve"><value>Metadatos actualizados correctamente.</value></data>
+  <data name="MANAGE_TAGS" xml:space="preserve"><value>Administrar etiquetas</value></data>
+  <data name="COMMA_SEPARATED_TAGS" xml:space="preserve"><value>Lista de etiquetas separadas por comas</value></data>
+  <data name="ACTION" xml:space="preserve"><value>Acción</value></data>
+  <data name="ADD" xml:space="preserve"><value>Añadir</value></data>
+  <data name="REMOVE" xml:space="preserve"><value>Quitar</value></data>
+  <data name="NO_TAGS" xml:space="preserve"><value>Sin etiquetas</value></data>
+  <data name="TAGS_UPDATED" xml:space="preserve"><value>Etiquetas actualizadas correctamente.</value></data>
+  <data name="SEARCH_BY" xml:space="preserve"><value>Buscar por</value></data>
+  <data name="NO_COVERS_FOUND" xml:space="preserve"><value>No se han encontrado portadas para este libro.</value></data>
+  <data name="METADATA_PROVIDER" xml:space="preserve"><value>Proveedor de metadatos</value></data>
+  <data name="GOOGLE_BOOKS" xml:space="preserve"><value>Google Books</value></data>
+  <data name="OPEN_LIBRARY" xml:space="preserve"><value>Open Library</value></data>
+  <data name="NO_METADATA_FOUND" xml:space="preserve"><value>No se han encontrado metadatos para este libro.</value></data>
+  <data name="FONT_NAME" xml:space="preserve"><value>Nombre de la fuente</value></data>
+  <data name="FONT_NAME_HELP" xml:space="preserve"><value>Puedes elegir el nombre que quieras.</value></data>
+  <data name="DROP_FONT_FILES" xml:space="preserve"><value>Suelta aquí los archivos de fuentes</value></data>
+  <data name="OR" xml:space="preserve"><value>o</value></data>
+  <data name="OPEN_FILE_PICKER" xml:space="preserve"><value>Haz clic para elegir archivos</value></data>
+  <data name="VARIANTS" xml:space="preserve"><value>Variantes</value></data>
+  <data name="STYLE" xml:space="preserve"><value>Estilo</value></data>
+  <data name="WEIGHT" xml:space="preserve"><value>Grosor</value></data>
+  <data name="REGULAR" xml:space="preserve"><value>Normal</value></data>
+  <data name="BOLD" xml:space="preserve"><value>Negrita</value></data>
+  <data name="ITALIC" xml:space="preserve"><value>Cursiva</value></data>
+  <data name="BOLD_ITALIC" xml:space="preserve"><value>Negrita cursiva</value></data>
+  <data name="SAMPLE" xml:space="preserve"><value>Muestra</value></data>
+  <data name="FONT_SAMPLE_ITALIC" xml:space="preserve"><value>La calma de la tarde llenó mi ánimo en esta luminosa mañana de primavera.</value></data>
+  <data name="FONT_SAMPLE_PARAGRAPH" xml:space="preserve"><value>Estoy aquí, disfrutando de la belleza de este lugar y de la tranquilidad del día.</value></data>
+  <data name="DELETE_FONT_CONFIRM" xml:space="preserve"><value>¿Seguro que quieres eliminar esta fuente?</value></data>
+  <data name="FONT_EDITING_NOT_IMPLEMENTED" xml:space="preserve"><value>La edición de fuentes todavía no está disponible.</value></data>
+  <data name="FONT_FAMILY_REQUIRED" xml:space="preserve"><value>Indica el nombre de la familia tipográfica.</value></data>
+  <data name="FONT_FILE_REQUIRED" xml:space="preserve"><value>Añade al menos un archivo de fuente.</value></data>
+  <data name="NO_COLLECTIONS_FOUND" xml:space="preserve"><value>No se han encontrado colecciones.</value></data>
+  <data name="NO_MATCHING_ITEMS" xml:space="preserve"><value>No hay elementos coincidentes.</value></data>
+  <data name="CREATE_COLLECTION" xml:space="preserve"><value>Crear colección</value></data>
+  <data name="EDIT_COLLECTION" xml:space="preserve"><value>Editar colección</value></data>
+  <data name="OPEN_PREVIEW" xml:space="preserve"><value>Abrir vista previa</value></data>
+  <data name="SELECT_BOOKS" xml:space="preserve"><value>Seleccionar libros</value></data>
+  <data name="IMPORTING_BOOKS" xml:space="preserve"><value>Importando libros...</value></data>
+  <data name="FAILED_COUNT" xml:space="preserve"><value>{0} con error</value></data>
+  <data name="FONT_COLLECTION" xml:space="preserve"><value>Fuentes</value></data>
+  <data name="FONT_COLLECTION_DESCRIPTION" xml:space="preserve"><value>Añade fuentes aquí para que estén disponibles en tus dispositivos.</value></data>
+  <data name="UI" xml:space="preserve"><value>Interfaz</value></data>
+  <data name="PAGE_SETTINGS" xml:space="preserve"><value>Ajustes de página</value></data>
+  <data name="TEXT_SETTINGS" xml:space="preserve"><value>Ajustes de texto</value></data>
+  <data name="DEFAULT" xml:space="preserve"><value>Predeterminada</value></data>
+  <data name="INDEX" xml:space="preserve"><value>Índice</value></data>
+  <data name="SERVER_NOT_FOUND_TITLE" xml:space="preserve"><value>Página no encontrada</value></data>
+  <data name="SERVER_NOT_FOUND_MESSAGE" xml:space="preserve"><value>No hemos encontrado la página que buscas.</value></data>
+  <data name="ERROR_TITLE" xml:space="preserve"><value>Error</value></data>
+  <data name="ERROR_OCCURRED" xml:space="preserve"><value>Se ha producido un error al procesar la solicitud.</value></data>
+  <data name="REQUEST_ID" xml:space="preserve"><value>Identificador de la solicitud:</value></data>
+  <data name="DEVELOPMENT_MODE" xml:space="preserve"><value>Modo de desarrollo</value></data>
+  <data name="DEVELOPMENT_MODE_WARNING" xml:space="preserve"><value>El entorno de desarrollo muestra más detalles sobre los errores.</value></data>
+  <data name="DEVELOPMENT_MODE_SHOULD_BE_DISABLED" xml:space="preserve"><value>No actives el entorno de desarrollo en aplicaciones desplegadas: podría mostrar información confidencial de las excepciones.</value></data>
+  <data name="ENABLE_DEVELOPMENT_MODE" xml:space="preserve"><value>Para depurar localmente, establece la variable de entorno ASPNETCORE_ENVIRONMENT en Development y reinicia la aplicación.</value></data>
+  <data name="METADATA_FETCH_FAILED" xml:space="preserve"><value>Se ha producido un error inesperado al obtener los metadatos.</value></data>
+  <data name="ALL" xml:space="preserve"><value>Todos</value></data>
+  <data name="NORMAL" xml:space="preserve"><value>Normal</value></data>
+  <data name="FONT_SIZE" xml:space="preserve"><value>Tamaño de fuente</value></data>
+  <data name="LETTER_SPACING" xml:space="preserve"><value>Espaciado entre letras</value></data>
+  <data name="LINE_HEIGHT" xml:space="preserve"><value>Altura de línea</value></data>
+  <data name="TEXT_INDENT" xml:space="preserve"><value>Sangría</value></data>
+  <data name="PARAGRAPH_SPACING" xml:space="preserve"><value>Espaciado entre párrafos</value></data>
+  <data name="SEARCH" xml:space="preserve"><value>Buscar...</value></data>
+  <data name="SEARCH_AUTHORS" xml:space="preserve"><value>Buscar autores...</value></data>
+  <data name="LOADING" xml:space="preserve"><value>Cargando...</value></data>
+  <data name="LANG_EN" xml:space="preserve"><value>Inglés</value></data>
+  <data name="LANG_ES" xml:space="preserve"><value>Español</value></data>
+  <data name="REMOVE_IF_EMPTY" xml:space="preserve"><value>Quitar si está vacío</value></data>
+  <data name="EDIT_METADATA" xml:space="preserve"><value>Editar metadatos</value></data>
+  <data name="READING_HISTORY" xml:space="preserve"><value>Historial de lectura</value></data>
+  <data name="DELETE_ACTION" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="WARNING" xml:space="preserve"><value>Aviso</value></data>
+  <data name="FONT" xml:space="preserve"><value>Fuente</value></data>
+  <data name="VERTICAL_MARGIN" xml:space="preserve"><value>Margen vertical</value></data>
+  <data name="HORIZONTAL_MARGIN" xml:space="preserve"><value>Margen horizontal</value></data>
+  <data name="DELETE_BOOK_CONFIRM" xml:space="preserve"><value>¿Seguro que quieres eliminar este libro?&lt;br/&gt;&lt;br/&gt;Se eliminará el progreso de lectura de todos los perfiles.&lt;br/&gt;El libro permanecerá en tus dispositivos, pero ya no podrás sincronizar su progreso.&lt;br/&gt;&lt;br/&gt;Esta acción no se puede deshacer.</value></data>
+  <data name="ADD_FONT" xml:space="preserve"><value>Añadir fuente</value></data>
+  <data name="VIEW_FONT" xml:space="preserve"><value>Ver fuente</value></data>
 </root>

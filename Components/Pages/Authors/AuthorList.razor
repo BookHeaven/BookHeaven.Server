@@ -23,7 +23,7 @@
                     @bind-Value="_searchTerm"
                     Immediate="true"
                     Clearable="true"
-                    Placeholder="Search authors..."
+                    Placeholder="@Translations.AUTHOR_SEARCH_PLACEHOLDER"
                     Adornment="Adornment.Start"
                     AdornmentIcon="@Icons.Material.Filled.Search"
                     Margin="Margin.Dense"
@@ -60,7 +60,7 @@
             </MudTd>
         </RowTemplate>
         <NoRecordsContent>
-            <p class="text-xl py-5">No authors found</p>
+            <p class="text-xl py-5">@Translations.NO_AUTHORS_FOUND</p>
         </NoRecordsContent>
     </MudTable>
 </Container>

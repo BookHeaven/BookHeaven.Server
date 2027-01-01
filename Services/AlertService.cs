@@ -5,18 +5,22 @@ namespace BookHeaven.Server.Services;
 
 public sealed class AlertService(ISnackbar snackbar, IDialogService dialogService) : IAlertService
 {
-    public async Task ShowAlertAsync(string title, string message, string cancel = "OK")
+    public async Task ShowAlertAsync(string title, string message, string? cancel = null)
     {
-        await dialogService.ShowMessageBoxAsync("title", message, cancel);
+        await dialogService.ShowMessageBoxAsync(title, message, cancel ?? Core.Localization.Translations.OK);
     }
 
-    public async Task<bool> ShowConfirmationAsync(string title, string message, string accept = "Yes", string cancel = "No")
+    public async Task<bool> ShowConfirmationAsync(string title, string message, string? accept = null, string? cancel = null)
     {
-        var result = await dialogService.ShowMessageBoxAsync(title, (MarkupString)message, accept, cancel);
+        var result = await dialogService.ShowMessageBoxAsync(
+            title,
+            (MarkupString)message,
+            accept ?? Core.Localization.Translations.YES,
+            cancel ?? Core.Localization.Translations.NO);
         return result == true;
     }
 
-    public Task<string> ShowPromptAsync(string title, string message, string accept = "Yes", string cancel = "No")
+    public Task<string> ShowPromptAsync(string title, string message, string? accept = null, string? cancel = null)
     {
         throw new NotImplementedException();
     }

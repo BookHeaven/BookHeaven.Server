@@ -17,12 +17,12 @@
         Filter="FilterSeries">
         <ToolBarContent>
             <div class="flex items-center w-full">
-                <span class="text-xl">Series</span>
+                <span class="text-xl">@Translations.SERIES_PLURAL</span>
                 <MudTextField T="string"
                               @bind-Value="_searchTerm"
                               Immediate="true"
                               Clearable="true"
-                              Placeholder="Search series..."
+                              Placeholder="@Translations.SERIES_SEARCH_PLACEHOLDER"
                               Adornment="Adornment.Start"
                               AdornmentIcon="@Icons.Material.Filled.Search"
                               Margin="Margin.Dense"
@@ -59,7 +59,7 @@
             </MudTd>
         </RowTemplate>
         <NoRecordsContent>
-            <p class="text-xl py-5">No series found</p>
+            <p class="text-xl py-5">@Translations.NO_SERIES_FOUND</p>
         </NoRecordsContent>
     </MudTable>
 </Container>

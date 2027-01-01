@@ -1,8 +1,8 @@
 ﻿@using BookHeaven.Core.Features.Fonts
-<h1 class="mb-3">Font Collection</h1>
-<p class="text-neutral-300">Here you can add fonts to make them available for your devices</p>
+<h1 class="mb-3">@Translations.FONT_COLLECTION</h1>
+<p class="text-neutral-300">@Translations.FONT_COLLECTION_DESCRIPTION</p>
 <MudPaper Class="flex gap-2 p-3 mt-2 flex-wrap" Outlined="true">
-	<MudIconButton Icon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Surface" @onclick="async () => await OpenFontDialog()"></MudIconButton>
+	<MudIconButton Icon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Surface" aria-label="@Translations.ADD_FONT" @onclick="async () => await OpenFontDialog()"></MudIconButton>
 	@foreach (var font in Fonts)
 	{
 		<MudButton Class="relative flex items-center justify-center" Color="Color.Surface" Variant="Variant.Filled" @onclick="async () => await OpenFontDialog(font)">
@@ -34,7 +34,8 @@
 	private async Task OpenFontDialog(Font? font = null)
 	{
 		var parameters = new DialogParameters<FontDialog> { { x => x.Family, font?.Family }};
-		var dialog = await DialogService.ShowAsync<FontDialog>((font is null ? "ADD" : "VIEW") + " FONT", parameters, FontDialog.Options);
+		var title = font is null ? Translations.ADD_FONT : Translations.VIEW_FONT;
+		var dialog = await DialogService.ShowAsync<FontDialog>(title, parameters, FontDialog.Options);
 		var result = await dialog.Result;
 		if (!result!.Canceled)
 		{

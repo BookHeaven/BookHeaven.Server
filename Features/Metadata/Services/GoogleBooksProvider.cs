@@ -1,6 +1,7 @@
 ﻿using BookHeaven.Core.Shared;
 using BookHeaven.Server.Features.Metadata.Abstractions;
 using BookHeaven.Server.Features.Metadata.DTOs;
+using BookHeaven.Server.Localization;
 using Google.Apis.Books.v1;
 using Google.Apis.Services;
 
@@ -39,7 +40,7 @@ public sealed class GoogleBooksProvider(ILogger<GoogleBooksProvider> logger) : I
         catch (Exception e)
         {
             logger.LogError(e, "Error fetching metadata from Google Books for book: {BookName}", request.Title);
-            return new Error("Unexpected error while fetching metadata");
+            return new Error(Translations.METADATA_FETCH_FAILED);
         }
     }
 }

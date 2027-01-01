@@ -3,6 +3,7 @@ using System.Globalization;
 using BookHeaven.Core.Shared;
 using BookHeaven.Server.Features.Metadata.Abstractions;
 using BookHeaven.Server.Features.Metadata.DTOs;
+using BookHeaven.Server.Localization;
 using Newtonsoft.Json.Linq;
 using OpenLibraryNET;
 
@@ -58,7 +59,7 @@ public sealed class OpenLibraryProvider(ILogger<OpenLibraryProvider> logger) : I
 		catch (Exception e)
 		{
 			logger.LogError(e, "Error fetching metadata from OpenLibrary for book: {BookName}", request.Title);
-			return new Error("Unexpected error while fetching metadata");
+			return new Error(Translations.METADATA_FETCH_FAILED);
 		}
 	}
 	

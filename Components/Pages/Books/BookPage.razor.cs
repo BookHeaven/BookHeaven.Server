@@ -116,9 +116,10 @@ public partial class BookPage
 	private async Task DeleteBook()
 	{
 		var result = await AlertService.ShowConfirmationAsync(
-			"Delete book",
-			$"Are you sure you want to delete this book?<br/><br/>This will remove the progress for all profiles.<br/>The book won't be removed from your devices but you won't be able to sync its progress anymore.<br/><br/>This action cannot be undone!",
-			"Yes", "Cancel");
+			BookHeaven.Server.Localization.Translations.DELETE_BOOK,
+			BookHeaven.Server.Localization.Translations.DELETE_BOOK_CONFIRM,
+			BookHeaven.Core.Localization.Translations.YES,
+			BookHeaven.Server.Localization.Translations.CANCEL);
 		
 		if (!result) return;
 

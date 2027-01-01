@@ -4,13 +4,13 @@
 @using BookHeaven.Core.Features.Books
 <MudDialog>
 	<TitleContent>
-		Edit metadata
+		@Translations.EDIT_METADATA
 	</TitleContent>
 	<DialogContent>
 		<MudTextField
 			@bind-Value="_author"
 			list="authors"
-			Label="Author"
+			Label="@Translations.AUTHOR"
 			Immediate="true"
 			Variant="Variant.Outlined"/>
 		<div class="mt-3 flex flex-wrap items-center">
@@ -18,10 +18,10 @@
 				@bind-Value="_series"
 				@bind-Value:after="OnSeriesChanged"
 				list="series"
-				Label="Series"
+				Label="@Translations.SERIES"
 				Immediate="true"
 				Variant="Variant.Outlined"/>
-			<MudCheckBox @bind-Value="_removeSeriesIfEmpty" Label="Remove if empty" Disabled="@HasSeries"/>
+			<MudCheckBox @bind-Value="_removeSeriesIfEmpty" Label="@Translations.REMOVE_IF_EMPTY" Disabled="@HasSeries"/>
 		</div>
 		<datalist id="authors">
 			@foreach (var author in _authors)
@@ -37,14 +37,14 @@
 			}
 		</datalist>
 		<MudDivider Class="my-5" />
-		<span class="text-xl">Preview</span>
+		<span class="text-xl">@Translations.PREVIEW</span>
 		@if (HasIndexConflict)
 		{
-			<MudAlert Severity="Severity.Error" Class="my-3">Two books can't share the same series index.</MudAlert>
+			<MudAlert Severity="Severity.Error" Class="my-3">@Translations.INDEX_CONFLICT</MudAlert>
 		}
 		@if (HasMissingIndex)
 		{
-			<MudAlert Severity="Severity.Error" Class="my-3">Every book in a series needs an index.</MudAlert>
+			<MudAlert Severity="Severity.Error" Class="my-3">@Translations.SERIES_INDEX_REQUIRED</MudAlert>
 		}
 		<MudTable
 			Class="flex-1"
@@ -54,10 +54,10 @@
 			Bordered="true"
 			Dense="true">
 			<HeaderContent>
-				<MudTh>Title</MudTh>
-				<MudTh>Author</MudTh>
-				<MudTh>Series</MudTh>
-				<MudTh>Index</MudTh>
+				<MudTh>@Translations.TITLE</MudTh>
+				<MudTh>@Translations.AUTHOR</MudTh>
+				<MudTh>@Translations.SERIES</MudTh>
+				<MudTh>@Translations.INDEX</MudTh>
 			</HeaderContent>
 			<RowTemplate>
 				@{
@@ -72,7 +72,7 @@
 						{
 							@if (preview.Author is null)
 							{
-								<span class="text-sm text-gray-500 italic">No author</span>
+								<span class="text-sm text-gray-500 italic">@Translations.NO_AUTHOR</span>
 							}
 							else
 							{
@@ -82,10 +82,10 @@
 						else
 						{
 							<p>
-								Before:
+								@Translations.BEFORE:
 								@if (context.Book.Author is null)
 								{
-									<span class="text-sm text-gray-500 italic">No author</span>
+									<span class="text-sm text-gray-500 italic">@Translations.NO_AUTHOR</span>
 								}
 								else
 								{
@@ -93,10 +93,10 @@
 								}
 							</p>
 							<p>
-								After:
+								@Translations.AFTER:
 								@if (preview.Author is null)
 								{
-									<span class="text-sm text-gray-500 italic">No author</span>
+									<span class="text-sm text-gray-500 italic">@Translations.NO_AUTHOR</span>
 								}
 								else
 								{
@@ -112,7 +112,7 @@
 						{
 							@if (preview.Series is null)
 							{
-								<span class="text-sm text-gray-500 italic">No series</span>
+								<span class="text-sm text-gray-500 italic">@Translations.NO_SERIES</span>
 							}
 							else
 							{
@@ -122,10 +122,10 @@
 						else
 						{
 							<p>
-								Before:
+								@Translations.BEFORE:
 								@if (context.Book.Series is null)
 								{
-									<span class="text-sm text-gray-500 italic">No series</span>
+									<span class="text-sm text-gray-500 italic">@Translations.NO_SERIES</span>
 								}
 								else
 								{
@@ -133,10 +133,10 @@
 								}
 							</p>
 							<p>
-								After:
+								@Translations.AFTER:
 								@if (preview.Series is null)
 								{
-									<span class="text-sm text-gray-500 italic">No series</span>
+									<span class="text-sm text-gray-500 italic">@Translations.NO_SERIES</span>
 								}
 								else
 								{
@@ -167,7 +167,7 @@
 		</MudTable>
 	</DialogContent>
 	<DialogActions>
-		<MudButton OnClick="Apply" Color="Color.Primary" Variant="Variant.Filled" Disabled="HasIndexConflict || HasMissingIndex">Apply</MudButton>
+		<MudButton OnClick="Apply" Color="Color.Primary" Variant="Variant.Filled" Disabled="HasIndexConflict || HasMissingIndex">@Translations.APPLY</MudButton>
 	</DialogActions>
 </MudDialog>
 
@@ -315,7 +315,7 @@
 			}
 		}
 		
-		Snackbar.Add("Metadata updated successfully", Severity.Success);
+		Snackbar.Add(Translations.METADATA_UPDATED, Severity.Success);
 		MudDialog.Close();
 	}
 }
