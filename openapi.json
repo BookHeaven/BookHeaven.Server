@@ -248,7 +248,7 @@
         "tags": [
           "Book Progress"
         ],
-        "summary": "Get all books progress by profile",
+        "summary": "Get the progress of all books for a profile",
         "description": "Retrieves the reading progress of every book for a given profile.",
         "operationId": "GetAllBooksProgressByProfile",
         "parameters": [

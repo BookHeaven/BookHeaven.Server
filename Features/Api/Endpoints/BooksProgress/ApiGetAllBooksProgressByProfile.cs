@@ -12,7 +12,7 @@ public static class ApiGetAllBooksProgressByProfile
             app.MapGet("/progress/{profileId:guid}", ApiHandler)
                 .WithName("GetAllBooksProgressByProfile")
                 .WithTags("Book Progress")
-                .WithSummary("Get all books progress by profile")
+                .WithSummary("Get the progress of all books for a profile")
                 .WithDescription("Retrieves the reading progress of every book for a given profile.")
                 .Produces<List<BookProgress>>();
         }
