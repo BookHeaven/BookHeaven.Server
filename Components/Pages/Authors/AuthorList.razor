@@ -12,11 +12,23 @@
         OnRowClick="row => NavigationManager.NavigateTo(Urls.GetAuthorUrl(row.Item!.AuthorId))"
         Hover="true"
         Dense="true">
+        Dense="true"
+        Filter="FilterAuthors">
         <ToolBarContent>
-            <div class="flex items-center w-full">
+            <div class="flex w-full items-center">
                 <span class="text-xl">@Translations.AUTHORS</span>
+                <MudTextField T="string"
+                    @bind-Value="_searchTerm"
+                    Immediate="true"
+                    Clearable="true"
+                    Placeholder="Search authors..."
+                    Adornment="Adornment.Start"
+                    AdornmentIcon="@Icons.Material.Filled.Search"
+                    Margin="Margin.Dense"
+                    Variant="Variant.Outlined"
+                    Class="ms-auto max-w-64" />
                 <MudButton
-                    Class="ms-auto"
+                    Class="ms-4"
                     StartIcon="@Icons.Material.Filled.Add"
                     Variant="Variant.Filled"
                     Href="@Urls.CreateAuthor"
@@ -57,6 +69,7 @@
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     
     private List<Author>? _authors;
+    private string _searchTerm = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -69,6 +82,10 @@
 
         _authors = getAuthors.Value;
     }
+
+    private bool FilterAuthors(Author author) =>
+        string.IsNullOrWhiteSpace(_searchTerm)
+        || author.Name?.Contains(_searchTerm, StringComparison.OrdinalIgnoreCase) == true;
 
     private async Task DeleteAuthor(Guid authorId, int bookCount)
     {
