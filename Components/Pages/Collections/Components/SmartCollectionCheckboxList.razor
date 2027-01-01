@@ -5,24 +5,45 @@
 {
     return;
 }
-<article class="flex flex-col h-[300px]">
+<article class="flex h-[310px] flex-col">
     <MudText Color="CurrentColor">@Label</MudText>
+    <MudTextField T="string"
+        Class="mx-2 my-3"
+        @bind-Value="_searchTerm"
+        Immediate="true"
+        Clearable="true"
+        Placeholder="Search..."
+        Adornment="Adornment.Start"
+        AdornmentIcon="@Icons.Material.Filled.Search"
+        Margin="Margin.Dense"
+        Variant="Variant.Outlined" />
     <div class="h-full overflow-y-scroll">
-        <Virtualize TItem="TItem" Items="Items.ToList()" Context="item">
-            @{
-                var id = GetId(item);
-            }
-            <MudCheckBox
-                T="bool"
-                CheckedIcon="@(IsInclude ? Icons.Material.Filled.CheckBox : Icons.Material.Filled.IndeterminateCheckBox)"
-                Color="CurrentColor"
-                UncheckedColor="Color.Secondary"
-                Value="SelectedItems.Contains(id)"
-                ValueChanged="b => OnCheckboxChanged(id, b)"
-                Disabled="OppositeItems.Contains(id)">
-                @GetName(item)
-            </MudCheckBox>
-        </Virtualize>
+        @{
+            var filteredItems = FilteredItems;
+        }
+        @if (filteredItems.Count > 0)
+        {
+            <Virtualize TItem="TItem" Items="filteredItems" Context="item">
+                @{
+                    var id = GetId(item);
+                }
+                <MudCheckBox
+                    @key="id"
+                    T="bool"
+                    CheckedIcon="@(IsInclude ? Icons.Material.Filled.CheckBox : Icons.Material.Filled.IndeterminateCheckBox)"
+                    Color="CurrentColor"
+                    UncheckedColor="Color.Secondary"
+                    Value="SelectedItems.Contains(id)"
+                    ValueChanged="b => OnCheckboxChanged(id, b)"
+                    Disabled="OppositeItems.Contains(id)">
+                    @GetName(item)
+                </MudCheckBox>
+            </Virtualize>
+        }
+        else
+        {
+            <MudText>No matching items</MudText>
+        }
     </div>
 </article>
 
@@ -37,9 +58,14 @@
     [Parameter] public Color CurrentColor { get; set; } = Color.Primary;
     [Parameter] public bool IsInclude { get; set; } = true;
     
+    private string _searchTerm = string.Empty;
+
     private List<TFilterId> SelectedItems => IsInclude ? FilterSet.Include : FilterSet.Exclude;
     private List<TFilterId> OppositeItems => IsInclude ? FilterSet.Exclude : FilterSet.Include;
-    
+
+    private List<TItem> FilteredItems => Items
+        .Where(item => GetName(item).Contains(_searchTerm, StringComparison.OrdinalIgnoreCase))
+        .ToList();
 
     private async Task OnCheckboxChanged(TFilterId id, bool isChecked)
     {
