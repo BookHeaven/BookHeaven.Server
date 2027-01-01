@@ -261,16 +261,10 @@
 					<MudTextField @bind-Value=_seriesName Label="@Translations.SERIES" list="series" Clearable="true" Variant="Variant.Filled"></MudTextField>
 				</MudItem>
 				<MudItem xs="12" md="2">
-					<MudNumericField @bind-Value=_book.Volume Culture="CultureInfo.InvariantCulture" Label="Vol." Variant="Variant.Filled"></MudNumericField>
-				</MudItem>
-				<MudItem xs="12" md="2">
 					<MudNumericField @bind-Value=_book.SeriesIndex Culture="CultureInfo.InvariantCulture" Label="@Translations.SERIES_INDEX" Variant="Variant.Filled"></MudNumericField>
 				</MudItem>
-				<MudItem xs="12" md="4">
-					<MudSelect @bind-Value=_book.ReadingDirection Label="Reading Direction" Variant="Variant.Filled">
-						<MudSelectItem Value="ReadingDirection.LeftToRight">Left to right</MudSelectItem>
-						<MudSelectItem Value="ReadingDirection.RightToLeft">Right to left</MudSelectItem>
-					</MudSelect>
+				<MudItem xs="12" md="2">
+					<MudNumericField @bind-Value=_book.Volume Culture="CultureInfo.InvariantCulture" Label="Volume" Variant="Variant.Filled"></MudNumericField>
 				</MudItem>
 				<MudItem xs="12" md="4">
 					<MudTextField @bind-Value=_book.ISBN10 Label="ISBN-10" Variant="Variant.Filled"></MudTextField>
@@ -286,6 +280,12 @@
 				</MudItem>
 				<MudItem xs="12" md="4">
 					<MudDatePicker @bind-Date=_book.PublishedDate Label="@Translations.PUBLISHED" Variant="Variant.Filled"></MudDatePicker>
+				</MudItem>
+				<MudItem xs="12" md="4">
+					<MudSelect @bind-Value=_book.ReadingDirection Label="Reading Direction" Variant="Variant.Filled">
+						<MudSelectItem Value="ReadingDirection.LeftToRight">Left to right</MudSelectItem>
+						<MudSelectItem Value="ReadingDirection.RightToLeft">Right to left</MudSelectItem>
+					</MudSelect>
 				</MudItem>
 				<MudItem xs="12">
 					<MudTextField @bind-Value=_book.Description Label="@Translations.DESCRIPTION" Lines="12" Sizing="InputSizing.Auto" Variant="Variant.Filled"></MudTextField>
